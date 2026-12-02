@@ -10,6 +10,7 @@ let MAX = 40;
 
 // ---------- Elemente ----------
 const scale = document.getElementById("scale");
+const scaleRight = document.getElementById("scaleRight");
 const mercury = document.getElementById("mercury");
 const bigValue = document.getElementById("bigValue");
 
@@ -35,8 +36,13 @@ function pos(temp) {
   return `calc(var(--h) * ${frac(temp)})`;
 }
 
-// ---------- Skala bauen ----------
+// ---------- Skala bauen (links und rechts, wie im Schulbuch) ----------
 function buildScale() {
+  buildScaleSide(scale);
+  buildScaleSide(scaleRight);
+}
+
+function buildScaleSide(scale) {
   for (let t = MIN; t <= MAX; t++) {
     const tick = document.createElement("div");
     tick.classList.add("tick");
@@ -348,7 +354,9 @@ const tabs = document.querySelectorAll(".tab");
 const modes = {
   try: document.getElementById("modeTry"),
   quiz: document.getElementById("modeQuiz"),
-  paint: document.getElementById("modePaint")
+  paint: document.getElementById("modePaint"),
+  parts: document.getElementById("modeParts"),
+  theory: document.getElementById("modeTheory")
 };
 
 function setMode(newMode) {
@@ -357,13 +365,58 @@ function setMode(newMode) {
   for (const key in modes) modes[key].classList.toggle("hidden", key !== mode);
   thermo.classList.toggle("paintable", mode === "paint");
   thermo.classList.remove("empty");
+  badges.forEach((b) => b.classList.toggle("hidden", mode !== "parts"));
+  document.body.classList.toggle("theory-mode", mode === "theory");
 
   if (mode === "try") showTemp();
   if (mode === "quiz") newQuestion();
   if (mode === "paint") startRound();
+  if (mode === "parts") setThermometer(25, true);
+  if (mode === "theory") setThermometer(0, true);   // 0 °C = Gefrierpunkt
 }
 
 tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
+
+// ---------- Modus 4: Teile beschriften ----------
+const badges = document.querySelectorAll(".part-badge");
+
+// Wo die Nummern stehen (als Temperatur auf der Skala)
+function placeBadges() {
+  const where = {
+    Glasrohr: MAX - 3,      // oben im leeren Glasrohr
+    Skala: 15,              // rechte Skala
+    Plusgrade: 25,          // über 0
+    Minusgrade: -5          // unter 0
+  };
+  badges.forEach((badge) => {
+    const t = where[badge.dataset.part];
+    if (t === undefined) return;           // Flüssigkeit: steht auf der Kugel (CSS)
+    badge.style.top = `calc(10px + var(--h) * ${1 - frac(t)})`;
+  });
+}
+
+const partsGame = createWordGame(document.getElementById("partsList"), document.getElementById("partsBank"));
+const partsMessage = document.getElementById("partsMessage");
+document.getElementById("partsCheck").addEventListener("click", () => {
+  wordGameMessage(partsGame.check(), partsMessage);
+});
+document.getElementById("partsReset").addEventListener("click", () => {
+  partsGame.reset();
+  partsMessage.textContent = "";
+  partsMessage.className = "message";
+});
+
+// ---------- Modus 5: Theorie (Lückentext) ----------
+const theoryGame = createWordGame(document.getElementById("theoryText"), document.getElementById("theoryBank"));
+const theoryMessage = document.getElementById("theoryMessage");
+document.getElementById("theoryCheck").addEventListener("click", () => {
+  wordGameMessage(theoryGame.check(), theoryMessage);
+});
+document.getElementById("theoryReset").addEventListener("click", () => {
+  theoryGame.reset();
+  theoryMessage.textContent = "";
+  theoryMessage.className = "message";
+});
 
 // ---------- Skala umschalten ----------
 const rangeSelect = document.getElementById("rangeSelect");
@@ -372,7 +425,9 @@ function setRange(key) {
   MIN = RANGES[key].min;
   MAX = RANGES[key].max;
   scale.innerHTML = "";
+  scaleRight.innerHTML = "";
   buildScale();
+  placeBadges();
   thermo.style.setProperty("--zero", frac(0));   // wo die 0-Linie ist (für Blau/Rot)
   document.getElementById("rangeText").textContent = `${MIN} bis ${MAX}`;
   localStorage.setItem("thermoRange", key);      // Browser merkt sich die Wahl

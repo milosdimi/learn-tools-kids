@@ -18,7 +18,14 @@
         <div class="tube">
           <div class="mercury" id="mercury"></div>
         </div>
+        <div class="scale right" id="scaleRight"></div>
         <div class="bulb" id="bulb"></div>
+        <!-- Nummern für "Teile beschriften" (Position setzt JavaScript) -->
+        <span class="part-badge on-tube hidden" data-part="Glasrohr">1</span>
+        <span class="part-badge on-right hidden" data-part="Skala">2</span>
+        <span class="part-badge on-left hidden" data-part="Plusgrade">3</span>
+        <span class="part-badge on-left hidden" data-part="Minusgrade">4</span>
+        <span class="part-badge on-bulb hidden" data-part="Flüssigkeit">5</span>
       </div>
       <div class="big-value" id="bigValue">0 °C</div>
     </section>
@@ -37,6 +44,8 @@
         <button class="tab active" data-mode="try">✏️ Probieren</button>
         <button class="tab" data-mode="quiz">🎯 Ablesen</button>
         <button class="tab" data-mode="paint">🖍️ Anmalen</button>
+        <button class="tab" data-mode="parts">🏷️ Teile</button>
+        <button class="tab" data-mode="theory">📖 Theorie</button>
       </div>
 
       <!-- Modus 1: Ausprobieren -->
@@ -93,10 +102,61 @@
         <button class="next hidden" id="paintNext">Nächste Aufgabe ➜</button>
         <p class="score" id="paintProgress"></p>
       </div>
+
+      <!-- Modus 4: Teile des Thermometers beschriften -->
+      <div class="mode hidden" id="modeParts">
+        <p class="hint">Beschrifte die Teile! Tipp auf eine Lücke und dann auf das richtige Wort.</p>
+        <div class="parts-list" id="partsList">
+          <div class="part-row"><span class="part-num">1</span><button class="gap" data-answer="Glasrohr"></button></div>
+          <div class="part-row"><span class="part-num">2</span><button class="gap" data-answer="Skala"></button></div>
+          <div class="part-row"><span class="part-num">3</span><button class="gap" data-answer="Plusgrade"></button></div>
+          <div class="part-row"><span class="part-num">4</span><button class="gap" data-answer="Minusgrade"></button></div>
+          <div class="part-row"><span class="part-num">5</span><button class="gap" data-answer="Flüssigkeit"></button></div>
+        </div>
+        <div class="word-bank" id="partsBank"></div>
+        <p class="message" id="partsMessage"></p>
+        <button class="go" id="partsCheck">Prüfen</button>
+        <button class="next" id="partsReset">Nochmal 🔁</button>
+      </div>
+
+      <!-- Modus 5: Theorie (Lückentext aus dem Heft) -->
+      <div class="mode hidden" id="modeTheory">
+        <h2 class="sub">Das Thermometer</h2>
+        <p class="hint">Tipp auf eine Lücke und dann auf das richtige Wort.</p>
+        <div class="cloze" id="theoryText">
+          <p>Mit einem <button class="gap" data-answer="Thermometer"></button> können wir die
+            <button class="gap" data-answer="Temperatur"></button> messen. Die Temperatur sagt uns, wie
+            <button class="gap" data-answer="kalt"></button> oder <button class="gap" data-answer="warm"></button> etwas ist.</p>
+          <p>Der <button class="gap" data-answer="Gefrierpunkt"></button> ist die genaue Temperatur, bei der aus einer
+            Flüssigkeit ein fester Stoff wird. Bei normalem Wasser liegt diese Grenze genau bei 0 Grad Celsius
+            (<button class="gap" data-answer="0 °C"></button>). Also Wasser wird zu <button class="gap" data-answer="Eis"></button>.</p>
+          <p>Wasser kocht bei <button class="gap" data-answer="100 Grad Celsius"></button> (100 °C).
+            Diese genaue Temperatur nennt man den <button class="gap" data-answer="Siedepunkt"></button>.</p>
+        </div>
+        <div class="word-bank" id="theoryBank"></div>
+        <p class="message" id="theoryMessage"></p>
+        <button class="go" id="theoryCheck">Prüfen</button>
+        <button class="next" id="theoryReset">Nochmal 🔁</button>
+
+        <h2 class="sub">Beantworte die Fragen</h2>
+        <details class="qa">
+          <summary>Wie funktioniert ein Thermometer?</summary>
+          <p>Wenn es warm ist, steigt die Flüssigkeit im Rohr nach oben. Wenn es kalt ist, sinkt die Flüssigkeit nach unten.</p>
+        </details>
+        <details class="qa">
+          <summary>Wozu benötigt man ein Thermometer?</summary>
+          <p>Damit man weiß, ob es warm oder kalt ist.</p>
+        </details>
+        <details class="qa">
+          <summary>Woraus besteht ein Thermometer?</summary>
+          <p>Aus Flüssigkeit, Skala und Glasrohr.</p>
+        </details>
+      </div>
     </section>
   </main>
 
   <script src="numpad.js"></script>
+  <script src="wordgame.js"></script>
   <script src="thermometer.js"></script>
 </body>
 </html>

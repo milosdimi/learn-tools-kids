@@ -7,7 +7,7 @@
 }
 
 :root {
-  --h: 500px;    /* Thermometer: Höhe der Skala (auf dem Handy kleiner) */
+  --h: 650px;    /* Thermometer: Höhe der Skala – groß, damit man mit dem Finger abzählen kann */
   --zero: 0.5;   /* Thermometer: wo die 0-Linie liegt (wird von JS gesetzt) */
 }
 
@@ -271,11 +271,13 @@ select {
 .num:active { background: #90caf9; }
 .num-special { background: #ffe0b2; }
 
-/* ---------- Thermometer ---------- */
+/* ---------- Thermometer ----------
+   Aufbau (Computer):  linke Skala 0–70px | Glasrohr 75–105px | rechte Skala 110–180px
+   Große Abstände zwischen den Strichen, damit man mit dem Finger abzählen kann. */
 
 .thermo {
   position: relative;
-  width: 140px;
+  width: 180px;
   height: calc(var(--h) + 90px);
   margin: 0 auto;
 }
@@ -288,30 +290,38 @@ select {
   height: var(--h);
 }
 
+.scale.right {
+  left: 110px;
+}
+
 .tick {
   position: absolute;
   right: 0;
-  height: 2px;
-  background: #666;
   transform: translateY(50%);
 }
 
-.tick.small  { width: 8px;  height: 1px; background: #aaa; }
-.tick.medium { width: 14px; }
-.tick.big    { width: 22px; height: 3px; background: #333; }
-.tick.zero   { width: 30px; height: 4px; background: black; }
+/* rechte Skala: Striche zeigen vom Glasrohr nach außen */
+.scale.right .tick { right: auto; left: 0; }
+
+.tick.small  { width: 11px; height: 2px; background: #555; }
+.tick.medium { width: 18px; height: 2px; background: #333; }
+.tick.big    { width: 26px; height: 3px; background: #222; }
+.tick.zero   { width: 32px; height: 4px; background: black; }
 
 .tick-label {
   position: absolute;
-  right: 28px;
+  right: 30px;
   transform: translateY(50%);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: bold;
 }
+
+.scale.right .tick-label { right: auto; left: 30px; }
 
 .tick-label.neg  { color: #1565c0; }
 .tick-label.pos  { color: #c62828; }
 .tick-label.zero { font-size: 18px; color: black; right: 36px; }
+.scale.right .tick-label.zero { left: 36px; }
 
 .tube {
   position: absolute;
@@ -326,13 +336,14 @@ select {
   overflow: hidden;
 }
 
+/* Die Flüssigkeit: oben gerade (keine Rundung), damit man genau ablesen kann */
 .mercury {
   position: absolute;
   bottom: 0;
   left: 4px;
   right: 4px;
   height: 0;
-  border-radius: 8px 8px 0 0;
+  border-radius: 0;
   transition: height 0.8s ease;
   /* Wie im Schulbuch: bis zur 0-Linie blau, darüber rot.
      Die 0-Linie liegt bei --zero der Skala + 20px über dem Boden der Säule. */
@@ -354,6 +365,27 @@ select {
   background: #1e88e5;   /* die Kugel ist immer unter 0, also blau */
 }
 
+/* Nummern für "Teile beschriften" */
+.part-badge {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  line-height: 26px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  background: #ffca28;
+  border: 2px solid #333;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.part-badge.on-left  { left: 2px; }
+.part-badge.on-right { left: 150px; }
+.part-badge.on-tube  { left: 76px; }
+.part-badge.on-bulb  { left: 76px; top: calc(var(--h) + 50px); }
 
 .range-row {
   margin-top: 0;
@@ -384,6 +416,105 @@ select {
 .thermo.dragging .mercury {
   transition: none;       /* beim Wischen sofort folgen */
 }
+
+/* ---------- Lückentext (Theorie, Teile beschriften) ---------- */
+
+.sub {
+  font-size: 1.3rem;
+  margin: 14px 0 4px;
+}
+
+.cloze {
+  font-size: 1.15rem;
+  line-height: 2.3;
+}
+
+.cloze p { margin: 0 0 10px; }
+
+.gap {
+  display: inline-block;
+  min-width: 90px;
+  min-height: 34px;
+  padding: 2px 8px;
+  vertical-align: middle;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: bold;
+  color: #333;
+  background: #f5f5f5;
+  border: none;
+  border-bottom: 3px dashed #90a4ae;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+}
+
+.gap.selected { background: #fff3c4; border-bottom-color: #ffb300; }
+.gap.right    { background: #c8e6c9; border-bottom-color: #2e7d32; color: #1b5e20; }
+.gap.wrong    { background: #ffcdd2; border-bottom-color: #c62828; color: #b71c1c; }
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+}
+
+.word {
+  padding: 8px 12px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+  background: #e3f2fd;
+  cursor: pointer;
+}
+
+.word.used { opacity: 0.35; }
+
+.parts-list .part-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.part-num {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  line-height: 26px;
+  text-align: center;
+  font-weight: bold;
+  background: #ffca28;
+  border: 2px solid #333;
+  border-radius: 50%;
+}
+
+.parts-list .gap { flex: 1; }
+
+.qa {
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+.qa summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qa p { margin: 8px 0 0; color: #2e7d32; }
+
+/* Viele Tabs: in zwei Reihen umbrechen */
+.tabs { flex-wrap: wrap; }
+.tab  { flex: 1 1 28%; }
 
 /* ---------- Meterstab ---------- */
 
@@ -772,8 +903,14 @@ select {
    Handy (und kleine Tablets)
    ========================================================= */
 
-@media (max-width: 700px), (max-height: 760px) {
-  :root { --h: 360px; }
+/* Niedriger Bildschirm (z. B. iPad quer): etwas kleiner */
+@media (max-height: 760px) {
+  :root { --h: 520px; }
+}
+
+/* Handy: kleiner, aber immer noch zum Abzählen groß genug */
+@media (max-width: 700px) {
+  :root { --h: 470px; }
 }
 
 @media (max-width: 700px) {
@@ -844,13 +981,25 @@ select {
   .go, .next, .help { padding: 10px; font-size: 1.1rem; }
 
   /* Thermometer schmaler */
-  .thermo      { width: 104px; }
+  /* Thermometer schmaler: Skala 0–46 | Glasrohr 50–74 | Skala 78–124 */
+  .thermo      { width: 124px; }
   .scale       { width: 46px; }
-  .tube        { left: 54px; width: 24px; }
-  .bulb        { left: 41px; width: 50px; height: 50px; }
-  .tick-label  { font-size: 12px; right: 24px; }
-  .tick-label.zero { font-size: 14px; right: 30px; }
-  .tick.zero   { width: 26px; }
+  .scale.right { left: 78px; }
+  .tube        { left: 50px; width: 24px; }
+  .bulb        { left: 37px; width: 50px; height: 50px; }
+  .tick.small  { width: 8px; }
+  .tick.medium { width: 13px; }
+  .tick.big    { width: 20px; }
+  .tick.zero   { width: 24px; }
+  .tick-label  { font-size: 12px; right: 22px; }
+  .scale.right .tick-label { left: 22px; }
+  .tick-label.zero { font-size: 14px; right: 26px; }
+  .scale.right .tick-label.zero { left: 26px; }
+  .part-badge  { width: 24px; height: 24px; line-height: 22px; font-size: 14px; }
+  .part-badge.on-right { left: 100px; }
+  .part-badge.on-tube,
+  .part-badge.on-bulb  { left: 50px; }
+  .part-badge.on-bulb  { top: calc(var(--h) + 45px); }
 
   /* Kompass, Uhr, Geld, Punkte kleiner */
   .compass  { width: 220px; }
@@ -865,6 +1014,9 @@ select {
   .note b { font-size: 1.1rem; }
 
   .range-row label { display: none; }
+
+  /* Theorie: auf dem Handy braucht der Text die ganze Breite */
+  body.theory-mode .layout.side > .box { display: none; }
 
   .sign-box  { width: 100%; }
   .sign-big  { width: 120px; height: 120px; }
