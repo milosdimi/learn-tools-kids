@@ -10,6 +10,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | 👏 **Silben** | Silben klatschen und zählen, danach Silbenbögen wie im Heft |
 | 🏷️ **der, die, das** | Den richtigen Begleiter finden (der blau, die rot, das grün), mit Mehrzahl |
 | 🎵 **Reime** | Was reimt sich auf …? und: Welches Wort reimt sich nicht? |
+| 🔤 **Wortarten** | Namenwort, Tunwort (Zeitwort), Wiewort (Eigenschaftswort) sortieren und finden |
 | 🕐 **Uhr** | Uhrzeit ablesen und Zeiger stellen (volle, halbe, Viertelstunden, 5 Minuten) |
 | 📅 **Kalender** | Wochentage, Monate (mit „Jänner“), Tage im Monat, Jahreszeiten |
 | ✖️ **Einmaleins** | Malrechnen mit Punktefeld als Hilfe, Reihen frei wählbar |

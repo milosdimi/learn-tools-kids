@@ -225,6 +225,13 @@ const MAKERS = {
       tip: `Hör auf das Ende: …${g.end}` };
   },
 
+  wortarten() {
+    const kind = pick(["nomen", "verb", "adj"]);
+    const w = kindWord(kind, rnd);
+    return { emoji: w.e, game: "Wortarten", task: `Was für ein Wort ist <b>${w.w}</b>?`,
+      options: ["Namenwort", "Tunwort", "Wiewort"], answer: KINDS[kind].name, tip: KIND_TIP };
+  },
+
   oesterreich() {
     return { emoji: "📍", game: "Erdteile", task: "In welchem Erdteil liegt <b>Österreich</b>?",
       options: shuffle(["Europa", "Asien", "Afrika", "Nordamerika"]),

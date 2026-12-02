@@ -7,7 +7,7 @@
 //     Dann holen sich alle Geräte die neuen Dateien.
 // =========================================================
 
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE = "lernspiele-" + VERSION;
 
 const FILES = [
@@ -22,6 +22,7 @@ const FILES = [
   "silben.html",
   "artikel.html",
   "reime.html",
+  "wortarten.html",
   "geld.html",
   "meterstab.html",
   "thermometer.html",
@@ -40,6 +41,7 @@ const FILES = [
   "js/silben.js",
   "js/artikel.js",
   "js/reime.js",
+  "js/wortarten.js",
   "js/eltern.js",
   "js/hunderter.js",
   "js/kalender.js",

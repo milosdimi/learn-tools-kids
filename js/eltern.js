@@ -6,6 +6,7 @@ const GAMES = [
   { key: "silben",      icon: "👏", name: "Silben" },
   { key: "artikel",     icon: "🏷️", name: "der, die, das" },
   { key: "reime",       icon: "🎵", name: "Reime" },
+  { key: "wortarten",   icon: "🔤", name: "Wortarten" },
   { key: "uhr",         icon: "🕐", name: "Uhr" },
   { key: "kalender",    icon: "📅", name: "Kalender" },
   { key: "einmaleins",  icon: "✖️", name: "Einmaleins" },

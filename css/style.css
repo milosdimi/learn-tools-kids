@@ -1882,3 +1882,11 @@ body.can-speak .say-row:has(> :empty) .say-btn {
 .choices.rhyme .choice { font-size: 1.25rem; padding: 10px 6px; }
 .rhyme-emoji { display: block; font-size: 2.2rem; line-height: 1.2; }
 .rhyme-end { color: #e53935; text-decoration: underline; text-underline-offset: 6px; }
+
+/* Wortarten: drei Körbe */
+.choices.kinds .choice { font-size: 1.05rem; padding: 10px 4px; line-height: 1.2; }
+.choices.kinds .choice small { font-size: 0.75rem; margin-top: 2px; }
+.kind-icon { display: block; font-size: 2rem; line-height: 1.2; }
+.choice.kind-nomen:not(.correct):not(.wrong) { background: #fff3c4; }
+.choice.kind-verb:not(.correct):not(.wrong)  { background: #ffe0b2; }
+.choice.kind-adj:not(.correct):not(.wrong)   { background: #e1f5fe; }

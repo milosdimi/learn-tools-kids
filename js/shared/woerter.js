@@ -160,3 +160,83 @@ function rhymeHtml(word, end) {
   const cut = word.length - end.length;
   return `${word.slice(0, cut)}<span class="rhyme-end">${word.slice(cut)}</span>`;
 }
+
+// ---------- Wortarten ----------
+// Namenwörter kommen aus WORDS (oben). Hier die Tunwörter und Wiewörter.
+const VERBS = [
+  { e: "🏃", w: "laufen",    ich: "ich laufe" },
+  { e: "🏊", w: "schwimmen", ich: "ich schwimme" },
+  { e: "📚", w: "lesen",     ich: "ich lese" },
+  { e: "✍️", w: "schreiben", ich: "ich schreibe" },
+  { e: "😴", w: "schlafen",  ich: "ich schlafe" },
+  { e: "🍽️", w: "essen",     ich: "ich esse" },
+  { e: "🥤", w: "trinken",   ich: "ich trinke" },
+  { e: "🎤", w: "singen",    ich: "ich singe" },
+  { e: "💃", w: "tanzen",    ich: "ich tanze" },
+  { e: "🎨", w: "malen",     ich: "ich male" },
+  { e: "😂", w: "lachen",    ich: "ich lache" },
+  { e: "😭", w: "weinen",    ich: "ich weine" },
+  { e: "🎲", w: "spielen",   ich: "ich spiele" },
+  { e: "🧑‍🍳", w: "kochen",  ich: "ich koche" },
+  { e: "🚴", w: "fahren",    ich: "ich fahre" },
+  { e: "🧮", w: "rechnen",   ich: "ich rechne" },
+  { e: "🧹", w: "putzen",    ich: "ich putze" },
+  { e: "🧗", w: "klettern",  ich: "ich klettere" },
+  { e: "🤸", w: "turnen",    ich: "ich turne" },
+  { e: "🛒", w: "kaufen",    ich: "ich kaufe" },
+  { e: "🎧", w: "hören",     ich: "ich höre" },
+  { e: "🦘", w: "springen",  ich: "ich springe" },
+  { e: "👋", w: "winken",    ich: "ich winke" },
+  { e: "🧱", w: "bauen",     ich: "ich baue" }
+];
+
+const ADJECTIVES = [
+  { e: "🦕", w: "groß",     satz: "Der Dino ist groß." },
+  { e: "🐜", w: "klein",    satz: "Die Ameise ist klein." },
+  { e: "🐆", w: "schnell",  satz: "Der Gepard ist schnell." },
+  { e: "🦥", w: "langsam",  satz: "Die Schnecke ist langsam." },
+  { e: "🔥", w: "heiß",     satz: "Das Feuer ist heiß." },
+  { e: "🥶", w: "kalt",     satz: "Der Schnee ist kalt." },
+  { e: "💦", w: "nass",     satz: "Das Wasser ist nass." },
+  { e: "🥱", w: "müde",     satz: "Am Abend bin ich müde." },
+  { e: "😄", w: "lustig",   satz: "Der Clown ist lustig." },
+  { e: "😞", w: "traurig",  satz: "Der Bub ist traurig." },
+  { e: "📢", w: "laut",     satz: "Die Musik ist laut." },
+  { e: "🤫", w: "leise",    satz: "Die Maus ist leise." },
+  { e: "🍬", w: "süß",      satz: "Das Zuckerl ist süß." },
+  { e: "😖", w: "sauer",    satz: "Die Zitrone ist sauer." },
+  { e: "⚪", w: "rund",     satz: "Der Ball ist rund." },
+  { e: "🌑", w: "dunkel",   satz: "In der Nacht ist es dunkel." },
+  { e: "🤒", w: "krank",    satz: "Heute bin ich krank." },
+  { e: "💪", w: "stark",    satz: "Der Papa ist stark." },
+  { e: "🪨", w: "hart",     satz: "Der Stein ist hart." },
+  { e: "🪶", w: "weich",    satz: "Der Teddy ist weich." },
+  { e: "👴", w: "alt",      satz: "Der Opa ist alt." },
+  { e: "✨", w: "neu",      satz: "Mein Rucksack ist neu." },
+  { e: "😋", w: "lecker",   satz: "Die Schokolade ist lecker." },
+  { e: "🖍️", w: "bunt",     satz: "Der Regenbogen ist bunt." }
+];
+
+const KINDS = {
+  nomen: { name: "Namenwort", extra: "",                  icon: "📦" },
+  verb:  { name: "Tunwort",   extra: "Zeitwort",          icon: "🏃" },
+  adj:   { name: "Wiewort",   extra: "Eigenschaftswort",  icon: "✨" }
+};
+
+// Ein zufälliges Wort einer Wortart, mit Beweis-Satz
+function kindWord(kind, rand = Math.random) {
+  const from = (list) => list[Math.floor(rand() * list.length)];
+  if (kind === "nomen") {
+    const n = from(WORDS);
+    const w = Woerter.word(n);
+    return { kind, e: n.e, w, proof: `${n.art} ${w} – Namenwörter schreibt man groß.` };
+  }
+  if (kind === "verb") {
+    const v = from(VERBS);
+    return { kind, e: v.e, w: v.w, proof: `Was tust du? I${v.ich.slice(1)}.` };
+  }
+  const a = from(ADJECTIVES);
+  return { kind, e: a.e, w: a.w, proof: `Wie ist es? ${a.satz}` };
+}
+
+const KIND_TIP = "Passt „der, die, das …“ davor? Dann ist es ein Namenwort. Passt „ich …“? Dann ist es ein Tunwort. Passt „Es ist …“? Dann ist es ein Wiewort.";
