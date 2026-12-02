@@ -219,6 +219,20 @@ const Fun = (() => {
         card.appendChild(b);
       }
     });
+    // Tagesmix schon gespielt?
+    const daily = document.getElementById("dailyStatus");
+    if (daily) {
+      try {
+        const d = JSON.parse(localStorage.getItem("tagesmix")) || {};
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        if (d.date === today) {
+          daily.textContent = `✔ Heute geschafft – ⭐ ${d.stars} von 10. Morgen gibt es neue Aufgaben!`;
+          daily.closest(".card").classList.add("done");
+        }
+      } catch { /* egal */ }
+    }
+
     const total = document.getElementById("starTotal");
     if (total && sum > 0) {
       total.textContent = `Du hast schon ⭐ ${sum} ${sum === 1 ? "Stern" : "Sterne"} gesammelt!`;

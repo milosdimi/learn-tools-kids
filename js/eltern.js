@@ -2,6 +2,7 @@
 // Einstellungen und Sterne. Alles bleibt auf diesem Gerät (localStorage).
 
 const GAMES = [
+  { key: "tagesmix",    icon: "🎲", name: "Tagesmix" },
   { key: "uhr",         icon: "🕐", name: "Uhr" },
   { key: "kalender",    icon: "📅", name: "Kalender" },
   { key: "einmaleins",  icon: "✖️", name: "Einmaleins" },

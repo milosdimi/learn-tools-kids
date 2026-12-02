@@ -1741,3 +1741,87 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   .world-map .map-small { font-size: 24px; }
   .cal-emoji.small { font-size: 2.5rem; }
 }
+
+/* ---------- Tagesmix ---------- */
+
+/* Große Karte auf der Startseite */
+.card.daily {
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  text-align: left;
+}
+
+.card.daily .card-icon { font-size: 3.8rem; }
+.daily-text { display: flex; flex-direction: column; gap: 4px; }
+.card.daily.done { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+.card.daily:hover { transform: scale(1.02); }
+
+/* Spielseite */
+.mix-card {
+  width: 560px;
+  text-align: center;
+}
+
+.mix-note {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.mix-progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mix-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e0e0e0;
+}
+
+.mix-dot.done { background: #43a047; }
+.mix-dot.now  { background: #ffca28; box-shadow: 0 0 0 3px #fff3c4; }
+
+.mix-visual {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mix-emoji { font-size: 6rem; line-height: 1.1; }
+
+.mix-game {
+  margin: 0;
+  color: #7e57c2;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mix-clock { width: 170px; height: 170px; }
+.mix-clock .face   { fill: white; stroke: #37474f; stroke-width: 6; }
+.mix-clock text    { font-family: "Andika", sans-serif; font-size: 20px; font-weight: bold; fill: #c62828; text-anchor: middle; }
+.mix-clock line    { stroke-linecap: round; }
+.mix-clock .hour   { stroke: #e53935; stroke-width: 8; }
+.mix-clock .minute { stroke: #1e88e5; stroke-width: 5; }
+.mix-clock .pin    { fill: #37474f; }
+
+.choices.three { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 700px) {
+  .card.daily { padding: 12px 14px; gap: 12px; margin-top: 16px; }
+  .card.daily .card-icon { font-size: 2.6rem; }
+  .mix-emoji { font-size: 4.2rem; }
+  .mix-visual { min-height: 100px; }
+  .mix-clock { width: 140px; height: 140px; }
+}
