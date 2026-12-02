@@ -3,6 +3,7 @@
 
 const GAMES = [
   { key: "uhr",         icon: "🕐", name: "Uhr" },
+  { key: "kalender",    icon: "📅", name: "Kalender" },
   { key: "einmaleins",  icon: "✖️", name: "Einmaleins" },
   { key: "hunderter",   icon: "💯", name: "Hunderterfeld" },
   { key: "geld",        icon: "💶", name: "Geld" },

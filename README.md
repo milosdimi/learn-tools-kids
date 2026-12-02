@@ -7,6 +7,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | Spiel | Was wird geübt? |
 |---|---|
 | 🕐 **Uhr** | Uhrzeit ablesen und Zeiger stellen (volle, halbe, Viertelstunden, 5 Minuten) |
+| 📅 **Kalender** | Wochentage, Monate (mit „Jänner“), Tage im Monat, Jahreszeiten |
 | ✖️ **Einmaleins** | Malrechnen mit Punktefeld als Hilfe, Reihen frei wählbar |
 | 💯 **Hunderterfeld** | Zahlen bis 100 entdecken und finden, Nachbarzahlen, Plus und Minus bis 100 |
 | 💶 **Geld** | Euro und Cent zählen |
