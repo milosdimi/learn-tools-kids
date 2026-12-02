@@ -365,13 +365,17 @@ function setMode(newMode) {
   for (const key in modes) modes[key].classList.toggle("hidden", key !== mode);
   thermo.classList.toggle("paintable", mode === "paint");
   thermo.classList.remove("empty");
-  badges.forEach((b) => b.classList.toggle("hidden", mode !== "parts"));
+  thermo.classList.toggle("parts", mode === "parts");
+  document.body.classList.toggle("parts-mode", mode === "parts");
   document.body.classList.toggle("theory-mode", mode === "theory");
 
   if (mode === "try") showTemp();
   if (mode === "quiz") newQuestion();
   if (mode === "paint") startRound();
-  if (mode === "parts") setThermometer(25, true);
+  if (mode === "parts") {
+    setThermometer(25, true);
+    placeBadges();
+  }
   if (mode === "theory") setThermometer(0, true);   // 0 °C = Gefrierpunkt
 }
 
@@ -380,20 +384,60 @@ tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mo
 // ---------- Modus 4: Teile beschriften ----------
 const badges = document.querySelectorAll(".part-badge");
 
-// Wo die Nummern stehen (als Temperatur auf der Skala)
+// Wie im Heft: Nummer steht außen, ein Pfeil zeigt genau auf das Teil.
+// Alles wird in Pixeln aus dem echten Thermometer berechnet
+// (passt also auf Computer, iPad und Handy).
 function placeBadges() {
-  const where = {
-    Glasrohr: MAX - 3,      // oben im leeren Glasrohr
-    Skala: 15,              // rechte Skala
-    Plusgrade: 25,          // über 0
-    Minusgrade: -5          // unter 0
+  thermo.querySelectorAll(".part-arrow").forEach((a) => a.remove());
+
+  const tube = thermo.querySelector(".tube");
+  const bulbEl = document.getElementById("bulb");
+  const width = thermo.offsetWidth;
+  const yOf = (t) => scale.offsetTop + scale.offsetHeight * (1 - frac(t));
+  const rightEnd = scaleRight.offsetLeft + scaleRight.offsetWidth;   // Ende der rechten Zahlen
+
+  // side = Seite der Nummer, y = Höhe, x = wohin die Pfeilspitze zeigt
+  const parts = {
+    Glasrohr:    { side: "left",  y: yOf(MAX - 4), x: tube.offsetLeft },
+    Skala:       { side: "left",  y: yOf(12),      x: scale.offsetLeft + scale.offsetWidth - 4 },
+    Plusgrade:   { side: "right", y: yOf(30),      x: rightEnd },
+    Minusgrade:  { side: "right", y: yOf(MIN),     x: rightEnd },
+    Flüssigkeit: { side: "right", y: bulbEl.offsetTop + bulbEl.offsetHeight / 2,
+                   x: bulbEl.offsetLeft + bulbEl.offsetWidth }
   };
+
+  const BADGE = 30;   // Breite der Nummer
+  const GAP = 14;     // Abstand Nummer – Thermometer
+  const HEAD = 11;    // Länge der Pfeilspitze
+
   badges.forEach((badge) => {
-    const t = where[badge.dataset.part];
-    if (t === undefined) return;           // Flüssigkeit: steht auf der Kugel (CSS)
-    badge.style.top = `calc(10px + var(--h) * ${1 - frac(t)})`;
+    const p = parts[badge.dataset.part];
+    const arrow = document.createElement("div");
+    arrow.className = "part-arrow";
+    arrow.style.top = p.y + "px";
+    badge.style.top = p.y + "px";
+
+    if (p.side === "left") {
+      badge.style.left = (-GAP - BADGE) + "px";
+      const start = -GAP;
+      arrow.classList.add("point-right");
+      arrow.style.left = start + "px";
+      arrow.style.width = Math.max(0, p.x - HEAD - start) + "px";
+    } else {
+      badge.style.left = (width + GAP) + "px";
+      const start = width + GAP;
+      arrow.classList.add("point-left");
+      arrow.style.left = (p.x + HEAD) + "px";
+      arrow.style.width = Math.max(0, start - p.x - HEAD) + "px";
+    }
+    thermo.appendChild(arrow);
   });
 }
+
+// Bei Größenänderung (z. B. iPad drehen) Pfeile neu setzen
+window.addEventListener("resize", () => {
+  if (mode === "parts") placeBadges();
+});
 
 const partsGame = createWordGame(document.getElementById("partsList"), document.getElementById("partsBank"));
 const partsMessage = document.getElementById("partsMessage");
@@ -427,7 +471,6 @@ function setRange(key) {
   scale.innerHTML = "";
   scaleRight.innerHTML = "";
   buildScale();
-  placeBadges();
   thermo.style.setProperty("--zero", frac(0));   // wo die 0-Linie ist (für Blau/Rot)
   document.getElementById("rangeText").textContent = `${MIN} bis ${MAX}`;
   localStorage.setItem("thermoRange", key);      // Browser merkt sich die Wahl

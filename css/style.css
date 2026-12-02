@@ -2,6 +2,24 @@
    Lernspiele 2. Klasse – gemeinsames Design für alle Seiten
    ========================================================= */
 
+/* Schrift "Andika" – für Kinder gemacht, die lesen lernen (SIL Open Font License,
+   siehe assets/fonts/OFL.txt). Liegt lokal, kein Google-Link nötig. */
+@font-face {
+  font-family: "Andika";
+  src: url("../assets/fonts/andika-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andika";
+  src: url("../assets/fonts/andika-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -14,7 +32,7 @@
 body {
   margin: 0;
   padding: 16px;
-  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+  font-family: "Andika", "Segoe UI", Arial, sans-serif;
   background: linear-gradient(#dff3ff, #fff6e0);
   background-attachment: fixed;
   color: #333;
@@ -365,12 +383,21 @@ select {
   background: #1e88e5;   /* die Kugel ist immer unter 0, also blau */
 }
 
-/* Nummern für "Teile beschriften" */
+/* Nummern + Pfeile für "Teile beschriften" (Position setzt JavaScript) */
+.thermo.parts {
+  margin: 0 58px;     /* Platz für die Nummern links und rechts */
+}
+
+.thermo:not(.parts) .part-badge,
+.thermo:not(.parts) .part-arrow {
+  display: none;
+}
+
 .part-badge {
   position: absolute;
-  z-index: 2;
-  width: 28px;
-  height: 28px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
   line-height: 26px;
   text-align: center;
   font-weight: bold;
@@ -382,10 +409,26 @@ select {
   transform: translateY(-50%);
 }
 
-.part-badge.on-left  { left: 2px; }
-.part-badge.on-right { left: 150px; }
-.part-badge.on-tube  { left: 76px; }
-.part-badge.on-bulb  { left: 76px; top: calc(var(--h) + 50px); }
+.part-arrow {
+  position: absolute;
+  z-index: 2;
+  height: 3px;
+  background: #333;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.part-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.part-arrow.point-right::after { right: -11px; border-left: 11px solid #333; }
+.part-arrow.point-left::after  { left: -11px;  border-right: 11px solid #333; }
 
 .range-row {
   margin-top: 0;
@@ -511,6 +554,15 @@ select {
 }
 
 .qa p { margin: 8px 0 0; color: #2e7d32; }
+
+/* Theorie: auf Computer und iPad darf die Karte breit werden */
+body.theory-mode .panel {
+  width: auto;
+  flex: 1 1 380px;
+  max-width: 760px;
+}
+
+body.theory-mode .cloze { font-size: 1.25rem; }
 
 /* Viele Tabs: in zwei Reihen umbrechen */
 .tabs { flex-wrap: wrap; }
@@ -899,6 +951,67 @@ select {
 .sort-btn.correct { background: #43a047; color: white; }
 .sort-btn.wrong   { background: #e53935; color: white; }
 
+/* ---------- Kalt oder warm? ---------- */
+
+.kw-box {
+  width: 340px;
+  max-width: 100%;
+}
+
+.kw-emoji {
+  font-size: 7rem;
+  line-height: 1.2;
+  margin: 10px auto;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f5f5f5;
+  transition: background-color 0.4s;
+}
+
+.kw-emoji.is-cold { background: #bbdefb; }
+.kw-emoji.is-warm { background: #ffcdd2; }
+
+.kw-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.kw-info {
+  font-size: 1.1rem;
+  color: #555;
+  min-height: 2.8em;
+  margin: 8px 0 0;
+}
+
+.kw-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.kw-btn {
+  padding: 18px 10px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: inherit;
+  line-height: 1.3;
+  color: white;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.kw-btn.cold { background: #1e88e5; }
+.kw-btn.warm { background: #e53935; }
+.kw-btn:hover { filter: brightness(1.1); }
+.kw-btn.correct { box-shadow: 0 0 0 6px #43a047; }
+.kw-btn.wrong   { opacity: 0.4; }
+
 /* =========================================================
    Handy (und kleine Tablets)
    ========================================================= */
@@ -995,11 +1108,9 @@ select {
   .scale.right .tick-label { left: 22px; }
   .tick-label.zero { font-size: 14px; right: 26px; }
   .scale.right .tick-label.zero { left: 26px; }
-  .part-badge  { width: 24px; height: 24px; line-height: 22px; font-size: 14px; }
-  .part-badge.on-right { left: 100px; }
-  .part-badge.on-tube,
-  .part-badge.on-bulb  { left: 50px; }
-  .part-badge.on-bulb  { top: calc(var(--h) + 45px); }
+  /* Teile beschriften: Thermometer oben, Liste darunter (sonst zu eng) */
+  body.parts-mode .layout.side { flex-wrap: wrap; justify-content: center; }
+  body.parts-mode .layout.side > .box { width: 100%; }
 
   /* Kompass, Uhr, Geld, Punkte kleiner */
   .compass  { width: 220px; }
@@ -1017,6 +1128,12 @@ select {
 
   /* Theorie: auf dem Handy braucht der Text die ganze Breite */
   body.theory-mode .layout.side > .box { display: none; }
+
+  .kw-box    { width: 100%; }
+  .kw-emoji  { font-size: 4.5rem; width: 110px; height: 110px; margin: 4px auto; }
+  .kw-name   { font-size: 1.4rem; }
+  .kw-info   { font-size: 1rem; min-height: 2.6em; }
+  .kw-btn    { padding: 12px 6px; font-size: 1.5rem; }
 
   .sign-box  { width: 100%; }
   .sign-big  { width: 120px; height: 120px; }

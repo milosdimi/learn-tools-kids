@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalt oder warm?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🧊 Kalt oder warm? 🔥</h1>
+
+  <main class="layout">
+    <!-- Das Bild -->
+    <section class="box sticky-mobile kw-box">
+      <div class="kw-emoji" id="kwEmoji">❓</div>
+      <div class="kw-name" id="kwName"></div>
+      <p class="kw-info" id="kwInfo"></p>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <p class="hint">Ist das <b>kalt</b> oder <b>warm</b>?</p>
+
+      <div class="kw-buttons">
+        <button class="kw-btn cold" data-answer="kalt">🥶<br>kalt</button>
+        <button class="kw-btn warm" data-answer="warm">🥵<br>warm</button>
+      </div>
+
+      <p class="message" id="kwMessage"></p>
+      <button class="next hidden" id="kwNext">Nächstes Bild ➜</button>
+      <p class="score" id="kwProgress"></p>
+    </section>
+  </main>
+
+  <script src="js/kaltwarm.js"></script>
+</body>
+</html>

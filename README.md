@@ -11,6 +11,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | 💶 **Geld** | Euro und Cent zählen |
 | 📏 **Meterstab** | Längen ablesen von 1 bis 100 cm (1 m = 100 cm) |
 | 🌡️ **Thermometer** | Temperatur ablesen und anmalen (bis 0 blau, über 0 rot), Teile beschriften, Theorie als Lückentext (Schulbuch-Skala −10 bis +40 °C oder groß −50 bis +50 °C) |
+| 🧊 **Kalt oder warm?** | Bilder ansehen und entscheiden: kalt oder warm (Runden mit 10 Bildern) |
 | 🚦 **Verkehrszeichen** | Schilder aus dem Heft (Österreich) erkennen und nach Gefahren-, Verbots- und Gebotszeichen sortieren |
 | 🧭 **Kompass** | Himmelsrichtungen N, O, S, W und NO, SO, SW, NW |
 
@@ -24,6 +25,25 @@ Kein Server und keine Installation nötig – einfach `index.html` im Browser ö
 
 Alle Dateien in einen Webspace/eine Subdomain hochladen **oder** GitHub Pages verwenden:
 Repository → *Settings* → *Pages* → Branch `main`, Ordner `/ (root)` → *Save*.
+
+## Ordner
+
+```
+index.html            Startseite
+*.html                je Spiel eine Seite (uhr.html, thermometer.html …)
+css/style.css         Design für alle Seiten
+js/<spiel>.js         Logik je Spiel
+js/shared/            Bausteine, die mehrere Spiele benutzen
+  numpad.js           Zahlenfeld zum Tippen (Handy/iPad)
+  wordgame.js         Lückentext (Wort in Lücke tippen)
+assets/fonts/         Schrift Andika
+assets/img/           Bilder
+```
+
+## Schrift
+
+Die Schrift **Andika** (für Leseanfänger gemacht) liegt lokal in `assets/fonts/` –
+lizenziert unter der SIL Open Font License (`assets/fonts/OFL.txt`).
 
 ## Technik
 

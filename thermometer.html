@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thermometer üben</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="back" href="index.html">← Zurück</a>
@@ -20,12 +20,12 @@
         </div>
         <div class="scale right" id="scaleRight"></div>
         <div class="bulb" id="bulb"></div>
-        <!-- Nummern für "Teile beschriften" (Position setzt JavaScript) -->
-        <span class="part-badge on-tube hidden" data-part="Glasrohr">1</span>
-        <span class="part-badge on-right hidden" data-part="Skala">2</span>
-        <span class="part-badge on-left hidden" data-part="Plusgrade">3</span>
-        <span class="part-badge on-left hidden" data-part="Minusgrade">4</span>
-        <span class="part-badge on-bulb hidden" data-part="Flüssigkeit">5</span>
+        <!-- Nummern + Pfeile für "Teile beschriften" (Position setzt JavaScript) -->
+        <span class="part-badge" data-part="Glasrohr">1</span>
+        <span class="part-badge" data-part="Skala">2</span>
+        <span class="part-badge" data-part="Plusgrade">3</span>
+        <span class="part-badge" data-part="Minusgrade">4</span>
+        <span class="part-badge" data-part="Flüssigkeit">5</span>
       </div>
       <div class="big-value" id="bigValue">0 °C</div>
     </section>
@@ -155,8 +155,8 @@
     </section>
   </main>
 
-  <script src="numpad.js"></script>
-  <script src="wordgame.js"></script>
-  <script src="thermometer.js"></script>
+  <script src="js/shared/numpad.js"></script>
+  <script src="js/shared/wordgame.js"></script>
+  <script src="js/thermometer.js"></script>
 </body>
 </html>
