@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticker-Album</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🗂️ Mein Sticker-Album</h1>
+
+  <main class="layout column">
+    <section class="panel album-card">
+      <div class="album-spot">
+        <div class="spot-emoji" id="spot"></div>
+        <p class="spot-name" id="spotName" data-say></p>
+        <p class="spot-text" id="spotText"></p>
+      </div>
+
+      <div class="album-bar"><span id="barFill"></span></div>
+      <p class="album-bar-text" id="barText"></p>
+
+      <div id="albumThemes"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="eltern.html">👪 Für Eltern</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/shared/fun.js"></script>
+  <script src="js/shared/woerter.js"></script>
+  <script src="js/sticker.js"></script>
+  <script src="js/shared/pwa.js"></script>
+</body>
+</html>

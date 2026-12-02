@@ -1890,3 +1890,131 @@ body.can-speak .say-row:has(> :empty) .say-btn {
 .choice.kind-nomen:not(.correct):not(.wrong) { background: #fff3c4; }
 .choice.kind-verb:not(.correct):not(.wrong)  { background: #ffe0b2; }
 .choice.kind-adj:not(.correct):not(.wrong)   { background: #e1f5fe; }
+
+/* =========================================================
+   Sticker-Album
+   ========================================================= */
+.card.daily.album { margin-top: 14px; background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+
+.album-card { width: 760px; text-align: center; }
+
+.album-spot { padding: 4px 0 10px; }
+.spot-emoji { font-size: 6rem; line-height: 1.15; }
+.spot-emoji.pop { animation: sticker-pop 0.45s ease-out; }
+.spot-name { margin: 2px 0 0; font-size: 1.8rem; font-weight: bold; }
+.spot-text { margin: 4px 0 0; color: #666; }
+
+@keyframes sticker-pop {
+  0%   { transform: scale(0.4) rotate(-12deg); }
+  70%  { transform: scale(1.15) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.album-bar {
+  height: 18px;
+  margin: 10px auto 4px;
+  max-width: 420px;
+  border-radius: 999px;
+  background: #eee;
+  overflow: hidden;
+}
+.album-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffca28, #ff9800);
+}
+.album-bar-text { margin: 0 0 8px; font-weight: bold; color: #8d6e00; }
+
+.album-theme {
+  margin: 22px 0 10px;
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.sticker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  font-family: inherit;
+  border: 3px solid #ffe082;
+  border-radius: 16px;
+  background: #fffde7;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #ffe082;
+}
+.sticker-emoji { font-size: 2.6rem; line-height: 1.2; }
+.sticker-name { font-size: 0.85rem; font-weight: bold; color: #555; }
+
+.sticker.locked {
+  border: 3px dashed #ccc;
+  background: #f5f5f5;
+  box-shadow: none;
+}
+.sticker.locked .sticker-emoji { font-size: 1.8rem; opacity: 0.5; padding: 6px 0; }
+.sticker.locked .sticker-name { color: #999; font-weight: normal; }
+
+.sticker.new::after {
+  content: "NEU";
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e53935;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+/* Meldung "Neuer Sticker!" in den Spielen */
+.sticker-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  transform: translateX(-50%);
+  border: 3px solid #ffca28;
+  border-radius: 18px;
+  background: white;
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: toast-in 0.4s ease-out;
+  transition: opacity 0.5s, transform 0.5s;
+}
+.sticker-toast.away { opacity: 0; transform: translate(-50%, -30px); }
+.sticker-toast-emoji { font-size: 2.6rem; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -30px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-emoji.pop, .sticker-toast { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .sticker-grid { gap: 6px; }
+  .sticker { padding: 6px 2px; border-width: 2px; border-radius: 12px; }
+  .sticker.locked { border-width: 2px; }
+  .sticker-emoji { font-size: 2rem; }
+  .sticker.locked .sticker-emoji { font-size: 1.3rem; padding: 4px 0; }
+  .sticker-name { font-size: 0.68rem; hyphens: auto; overflow-wrap: anywhere; }
+  .spot-emoji { font-size: 4.5rem; }
+  .card.daily.album { margin-top: 10px; }
+}

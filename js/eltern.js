@@ -75,11 +75,12 @@ function showStars() {
     return `<tr><td>${g.icon} ${g.name}</td><td>⭐ ${n}</td></tr>`;
   });
   rows.push(`<tr class="sum"><td>Zusammen</td><td>⭐ ${sum}</td></tr>`);
+  rows.push(`<tr><td>🗂️ Sticker im Album</td><td>${Fun.stickerCount()} von ${Fun.STICKERS.length}</td></tr>`);
   document.getElementById("starTable").innerHTML = rows.join("");
 }
 
 document.getElementById("resetStars").addEventListener("click", () => {
-  if (!confirm("Wirklich alle Sterne löschen? Das kann man nicht rückgängig machen.")) return;
+  if (!confirm("Wirklich alle Sterne löschen? Dann ist auch das Sticker-Album wieder leer. Das kann man nicht rückgängig machen.")) return;
   Fun.resetStars();
   showStars();
   const msg = document.getElementById("resetMessage");

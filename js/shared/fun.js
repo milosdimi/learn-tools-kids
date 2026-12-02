@@ -13,6 +13,46 @@ const Fun = (() => {
   const STAR_KEY = "sterne";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ---------- Sticker-Album: für je 10 Sterne ein Sticker ----------
+  const STAR_STEP = 10;
+  const SEEN_KEY = "stickerGesehen";
+  const STICKER_THEMES = [
+    { name: "Tiere", icon: "🐾", items: [["🐼", "Panda"], ["🦊", "Fuchs"], ["🐨", "Koala"], ["🦁", "Löwe"], ["🐙", "Krake"],
+      ["🦄", "Einhorn"], ["🐬", "Delfin"], ["🦖", "T-Rex"], ["🦉", "Eule"], ["🐢", "Schildkröte"]] },
+    { name: "Fahrzeuge", icon: "🚒", items: [["🚒", "Feuerwehr"], ["🚓", "Polizei"], ["🚑", "Rettung"], ["🚜", "Traktor"], ["🚂", "Dampflok"],
+      ["🚁", "Hubschrauber"], ["⛵", "Segelboot"], ["🏎️", "Rennauto"], ["🚀", "Rakete"], ["🛸", "Ufo"]] },
+    { name: "Sport", icon: "⚽", items: [["⚽", "Fußball"], ["🏀", "Basketball"], ["🎾", "Tennis"], ["⛷️", "Skifahren"], ["🛷", "Rodel"],
+      ["⛸️", "Eislaufen"], ["🏊", "Schwimmen"], ["🚴", "Radfahren"], ["🥋", "Judo"], ["🏆", "Pokal"]] },
+    { name: "Essen", icon: "🍕", items: [["🍕", "Pizza"], ["🍦", "Eis"], ["🍩", "Donut"], ["🍉", "Melone"], ["🥨", "Brezel"],
+      ["🍓", "Erdbeere"], ["🧁", "Muffin"], ["🍔", "Burger"], ["🍿", "Popcorn"], ["🥞", "Palatschinken"]] },
+    { name: "Weltall und Natur", icon: "🪐", items: [["🌍", "Erde"], ["🌙", "Mond"], ["🪐", "Saturn"], ["☄️", "Komet"], ["🌋", "Vulkan"],
+      ["🌈", "Regenbogen"], ["⚡", "Blitz"], ["🌵", "Kaktus"], ["🍄", "Pilz"], ["🌻", "Sonnenblume"]] },
+    { name: "Fantasie", icon: "🐉", items: [["🐉", "Drache"], ["🧙", "Zauberer"], ["🧚", "Fee"], ["🧜", "Meerjungfrau"], ["🤖", "Roboter"],
+      ["👻", "Gespenst"], ["🏰", "Burg"], ["👑", "Krone"], ["💎", "Diamant"], ["🦸", "Superheld"]] }
+  ];
+  const STICKERS = STICKER_THEMES.flatMap((t) => t.items.map(([e, name]) => ({ e, name, theme: t.name })));
+
+  function totalStars() {
+    return Object.values(allStars()).reduce((a, b) => a + b, 0);
+  }
+
+  function stickerCount() {
+    return Math.min(STICKERS.length, Math.floor(totalStars() / STAR_STEP));
+  }
+
+  // Kleine Meldung oben: "Neuer Sticker!"
+  function stickerToast(sticker) {
+    document.querySelector(".sticker-toast")?.remove();
+    const t = document.createElement("a");
+    t.className = "sticker-toast";
+    t.href = "sticker.html";
+    t.innerHTML = `<span class="sticker-toast-emoji">${sticker.e}</span>
+      <span><b>Neuer Sticker!</b><br>${sticker.name} – ab ins Album ➜</span>`;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add("away"), 5000);
+    setTimeout(() => t.remove(), 5600);
+  }
+
   // ---------- Sterne ----------
   function allStars() {
     try { return JSON.parse(localStorage.getItem(STAR_KEY)) || {}; }
@@ -20,13 +60,16 @@ const Fun = (() => {
   }
 
   function addStar() {
+    const before = stickerCount();
     const s = allStars();
     s[GAME] = (s[GAME] || 0) + 1;
     try { localStorage.setItem(STAR_KEY, JSON.stringify(s)); } catch { /* privat-Modus */ }
+    const after = stickerCount();
+    if (after > before) setTimeout(() => stickerToast(STICKERS[after - 1]), 700);
   }
 
   function resetStars() {
-    try { localStorage.removeItem(STAR_KEY); } catch { /* egal */ }
+    try { localStorage.removeItem(STAR_KEY); localStorage.removeItem(SEEN_KEY); } catch { /* egal */ }
   }
 
   // ---------- Einstellungen (Elternbereich) ----------
@@ -234,6 +277,15 @@ const Fun = (() => {
       } catch { /* egal */ }
     }
 
+    // Sticker-Album auf der Startseite
+    const album = document.getElementById("albumStatus");
+    if (album) {
+      const n = stickerCount();
+      album.textContent = n >= STICKERS.length
+        ? `Alle ${STICKERS.length} Sticker gesammelt – Wahnsinn!`
+        : `${n} von ${STICKERS.length} Stickern · noch ⭐ ${STAR_STEP - (totalStars() % STAR_STEP)} bis zum nächsten`;
+    }
+
     const total = document.getElementById("starTotal");
     if (total && sum > 0) {
       total.textContent = `Du hast schon ⭐ ${sum} ${sum === 1 ? "Stern" : "Sterne"} gesammelt!`;
@@ -254,6 +306,7 @@ const Fun = (() => {
   return {
     right, wrong, party, task, hint, speak,
     stars: allStars, resetStars, settings, saveSettings,
+    STICKERS, STICKER_THEMES, STAR_STEP, SEEN_KEY, totalStars, stickerCount,
     hasVoice: () => !!voice
   };
 })();
