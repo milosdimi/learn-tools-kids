@@ -51,6 +51,19 @@ h1 {
   font-size: 2rem;
 }
 
+/* Logo in der Überschrift der Startseite */
+.app-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-logo {
+  width: 56px;
+  height: 56px;
+}
+
 .hidden    { display: none !important; }
 .invisible { visibility: hidden; }
 
@@ -1040,6 +1053,7 @@ body.theory-mode .cloze { font-size: 1.25rem; }
   }
 
   .intro { font-size: 1.1rem; }
+  .app-logo { width: 40px; height: 40px; }
 
   .menu {
     grid-template-columns: 1fr 1fr;

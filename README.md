@@ -37,6 +37,8 @@ js/shared/            Bausteine, die mehrere Spiele benutzen
   numpad.js           Zahlenfeld zum Tippen (Handy/iPad)
   wordgame.js         Lückentext (Wort in Lücke tippen)
 assets/fonts/         Schrift Andika
+assets/icons/         Logo (icon.svg) und App-Symbole in allen Größen
+favicon.ico           Symbol im Browser-Tab
 assets/img/           Bilder
 ```
 
