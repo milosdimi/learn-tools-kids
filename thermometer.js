@@ -1,0 +1,361 @@
+// ---------- Einstellungen ----------
+// Die Größe (Pixel pro Grad) steht im CSS als --px,
+// damit das Thermometer auf dem Handy kleiner ist.
+const MIN = -50;
+const MAX = 50;
+
+// ---------- Elemente ----------
+const scale = document.getElementById("scale");
+const mercury = document.getElementById("mercury");
+const bigValue = document.getElementById("bigValue");
+
+const tempInput = document.getElementById("tempInput");
+const tryMessage = document.getElementById("tryMessage");
+
+const answerInput = document.getElementById("answerInput");
+const quizMessage = document.getElementById("quizMessage");
+const levelSelect = document.getElementById("level");
+
+let quizTemp = 0;
+let right = 0;
+let total = 0;
+let solved = false;
+
+// Position auf der Skala (von unten), passend zu --px
+function pos(temp) {
+  return `calc(${temp - MIN} * var(--px))`;
+}
+
+// ---------- Skala bauen ----------
+function buildScale() {
+  for (let t = MIN; t <= MAX; t++) {
+    const tick = document.createElement("div");
+    tick.classList.add("tick");
+    if (t === 0) tick.classList.add("zero");
+    else if (t % 10 === 0) tick.classList.add("big");
+    else if (t % 5 === 0) tick.classList.add("medium");
+    else tick.classList.add("small");
+    tick.style.bottom = pos(t);
+    scale.appendChild(tick);
+
+    // Zahl nur bei 10er Schritten
+    if (t % 10 === 0) {
+      const label = document.createElement("div");
+      label.classList.add("tick-label");
+      if (t < 0) label.classList.add("neg");
+      if (t > 0) label.classList.add("pos");
+      if (t === 0) label.classList.add("zero");
+      label.textContent = t > 0 ? "+" + t : t;
+      label.style.bottom = pos(t);
+      scale.appendChild(label);
+    }
+  }
+}
+
+// ---------- Thermometer anzeigen ----------
+// showNumber = false im Übungsmodus (Kind soll selbst ablesen)
+function setThermometer(temp, showNumber) {
+  // Röhrchen-Innenraum endet 20px unter der -50-Linie
+  mercury.style.height = `calc(${temp - MIN} * var(--px) + 20px)`;
+
+  // Die Farbe (unter 0 blau, über 0 rot) macht das CSS automatisch
+  const isCold = temp <= 0;
+
+  if (showNumber) {
+    bigValue.textContent = (temp > 0 ? "+" : "") + temp + " °C";
+    bigValue.className = "big-value " + (isCold ? "cold-text" : "warm-text");
+  } else {
+    bigValue.textContent = "? °C";
+    bigValue.className = "big-value";
+  }
+}
+
+// Kleiner Satz, damit das Kind die Temperatur versteht
+function describe(temp) {
+  if (temp <= -20) return "🥶 Eiskalt! Wie am Nordpol.";
+  if (temp < 0)    return "❄️ Minusgrade! Wasser wird zu Eis.";
+  if (temp === 0)  return "🧊 Genau 0 Grad – hier gefriert Wasser.";
+  if (temp < 10)   return "🧥 Kalt. Jacke anziehen!";
+  if (temp < 20)   return "🍂 Kühl. Ein Pulli reicht.";
+  if (temp < 30)   return "☀️ Warm! Schönes Wetter.";
+  if (temp < 40)   return "🏖️ Heiß! Ab ins Schwimmbad.";
+  return "🔥 Super heiß! Wie in der Wüste.";
+}
+
+// ---------- Modus 1: Ausprobieren ----------
+// silent = true: bei halber Eingabe (z.B. nur "-") nichts meckern
+function showTemp(silent) {
+  const temp = parseInt(tempInput.value, 10);
+
+  if (isNaN(temp)) {
+    if (!silent) tryMessage.textContent = "Bitte eine Zahl tippen 🙂";
+    return;
+  }
+  if (temp < MIN || temp > MAX) {
+    tryMessage.textContent = "Nur von -50 bis 50!";
+    return;
+  }
+
+  setThermometer(temp, true);
+  tryMessage.textContent = describe(temp);
+}
+
+function changeBy(amount) {
+  let temp = parseInt(tempInput.value, 10) || 0;
+  temp = Math.min(MAX, Math.max(MIN, temp + amount));
+  tempInput.value = temp;
+  showTemp();
+}
+
+document.getElementById("showBtn").addEventListener("click", () => showTemp());
+document.getElementById("plusBtn").addEventListener("click", () => changeBy(1));
+document.getElementById("minusBtn").addEventListener("click", () => changeBy(-1));
+tempInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") showTemp();
+});
+
+// ---------- Modus 2: Ablesen üben ----------
+function newQuestion() {
+  const step = parseInt(levelSelect.value, 10);
+  const count = (MAX - MIN) / step;
+  let temp;
+  do {
+    temp = MIN + Math.floor(Math.random() * (count + 1)) * step;
+  } while (temp === quizTemp);               // nicht zweimal dieselbe Zahl
+
+  quizTemp = temp;
+  solved = false;
+  setThermometer(quizTemp, false);
+  answerInput.value = "";
+  quizMessage.textContent = "";
+  quizMessage.className = "message";
+}
+
+function checkAnswer() {
+  if (solved) return;
+  const answer = parseInt(answerInput.value, 10);
+
+  if (isNaN(answer)) {
+    quizMessage.textContent = "Tipp zuerst eine Zahl 🙂";
+    quizMessage.className = "message";
+    return;
+  }
+
+  total++;
+  if (answer === quizTemp) {
+    right++;
+    solved = true;
+    quizMessage.textContent = "🎉 Super! Richtig!";
+    quizMessage.className = "message right";
+    setThermometer(quizTemp, true);
+  } else {
+    let tip = answer < quizTemp ? "Es ist wärmer ⬆️" : "Es ist kälter ⬇️";
+    if (quizTemp < 0 && answer > 0) tip = "Es ist unter 0! Drück ± für das Minus.";
+    quizMessage.textContent = "Nicht ganz. " + tip;
+    quizMessage.className = "message wrong";
+  }
+
+  document.getElementById("right").textContent = right;
+  document.getElementById("total").textContent = total;
+}
+
+document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+document.getElementById("nextBtn").addEventListener("click", newQuestion);
+levelSelect.addEventListener("change", newQuestion);
+answerInput.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  if (solved) newQuestion();
+  else checkAnswer();
+});
+
+// ---------- Zahlenfelder ----------
+createNumpad(document.getElementById("padTry"), tempInput, {
+  minus: true, maxLength: 2, onChange: () => showTemp(true)
+});
+createNumpad(document.getElementById("padQuiz"), answerInput, {
+  minus: true, maxLength: 2
+});
+
+// ---------- Modus 3: Anmalen (wie die Hausübung) ----------
+const TASKS_PER_ROUND = 10;
+const thermo = document.querySelector(".thermo");
+const paintTask = document.getElementById("paintTask");
+const paintMessage = document.getElementById("paintMessage");
+const paintNext = document.getElementById("paintNext");
+const paintCheck = document.getElementById("paintCheck");
+const paintLevel = document.getElementById("paintLevel");
+const paintProgress = document.getElementById("paintProgress");
+
+let mode = "try";          // "try", "quiz" oder "paint"
+let painted = null;        // bis wohin gemalt wurde (null = noch leer)
+let paintTarget = null;    // bis wohin es gemalt werden soll
+let paintIndex = 0;        // welche Aufgabe (0 bis 9)
+let paintStars = 0;        // beim ersten Versuch richtig
+let firstTry = true;
+let paintSolved = false;
+let roundDone = false;
+let dragging = false;
+
+function withSign(temp) {
+  return temp > 0 ? "+" + temp : String(temp);
+}
+
+// Thermometer ganz leer machen
+function emptyThermometer() {
+  painted = null;
+  mercury.style.height = "0px";
+  thermo.classList.add("empty");
+  bigValue.textContent = "? °C";
+  bigValue.className = "big-value";
+}
+
+// Bis "temp" anmalen (die Zahl bleibt versteckt)
+function paintTo(temp) {
+  painted = Math.min(MAX, Math.max(MIN, temp));
+  thermo.classList.remove("empty");
+  setThermometer(painted, false);
+}
+
+// Welche Temperatur ist an dieser Stelle vom Finger/der Maus?
+function tempAtPointer(e) {
+  const rect = scale.getBoundingClientRect();
+  const perDegree = rect.height / (MAX - MIN);
+  return Math.round(MIN + (rect.bottom - e.clientY) / perDegree);
+}
+
+thermo.addEventListener("pointerdown", (e) => {
+  if (mode !== "paint" || paintSolved || roundDone) return;
+  dragging = true;
+  thermo.setPointerCapture(e.pointerId);
+  thermo.classList.add("dragging");
+  paintTo(tempAtPointer(e));
+});
+
+thermo.addEventListener("pointermove", (e) => {
+  if (dragging) paintTo(tempAtPointer(e));
+});
+
+function stopDragging() {
+  dragging = false;
+  thermo.classList.remove("dragging");
+}
+thermo.addEventListener("pointerup", stopDragging);
+thermo.addEventListener("pointercancel", stopDragging);
+
+function nudge(amount) {
+  if (paintSolved || roundDone) return;
+  paintTo(painted === null ? MIN : painted + amount);
+}
+document.getElementById("paintUp").addEventListener("click", () => nudge(1));
+document.getElementById("paintDown").addEventListener("click", () => nudge(-1));
+
+function updateProgress() {
+  paintProgress.textContent = `Aufgabe ${paintIndex + 1} von ${TASKS_PER_ROUND} · ⭐ ${paintStars}`;
+}
+
+function newPaintTask() {
+  const step = parseInt(paintLevel.value, 10);
+  const count = (MAX - MIN) / step;
+  let temp;
+  do {
+    temp = MIN + Math.floor(Math.random() * (count + 1)) * step;
+  } while (temp === paintTarget || temp === MIN);   // -50 wäre zu einfach
+
+  paintTarget = temp;
+  paintSolved = false;
+  firstTry = true;
+  emptyThermometer();
+  paintTask.innerHTML = `Mal an: <b>${withSign(temp)} °C</b>`;
+  paintMessage.textContent = "";
+  paintMessage.className = "message";
+  paintNext.classList.add("hidden");
+  paintCheck.classList.remove("hidden");
+  updateProgress();
+}
+
+function startRound() {
+  paintIndex = 0;
+  paintStars = 0;
+  roundDone = false;
+  newPaintTask();
+}
+
+function checkPaint() {
+  if (paintSolved || roundDone) return;
+
+  if (painted === null) {
+    paintMessage.textContent = "Mal zuerst das Thermometer an 🖍️";
+    paintMessage.className = "message";
+    return;
+  }
+
+  if (painted === paintTarget) {
+    paintSolved = true;
+    if (firstTry) paintStars++;
+    paintMessage.textContent = "🎉 Super! Genau richtig!";
+    paintMessage.className = "message right";
+    setThermometer(painted, true);           // jetzt die Zahl zeigen
+    paintCheck.classList.add("hidden");
+    paintNext.classList.remove("hidden");
+    paintNext.textContent = paintIndex === TASKS_PER_ROUND - 1
+      ? "Ergebnis ansehen 🏆"
+      : "Nächste Aufgabe ➜";
+    updateProgress();
+    return;
+  }
+
+  firstTry = false;
+  let tip = painted < paintTarget ? "Mal noch höher ⬆️" : "Zu hoch – mal weniger ⬇️";
+  if (paintTarget < 0 && painted > 0) tip = "Es ist unter 0 – also nur Blau! ⬇️";
+  if (paintTarget > 0 && painted < 0) tip = "Es ist über 0 – es muss auch Rot dabei sein! ⬆️";
+  paintMessage.textContent = `Du hast bis ${withSign(painted)} gemalt. ${tip}`;
+  paintMessage.className = "message wrong";
+}
+
+paintNext.addEventListener("click", () => {
+  if (roundDone) {
+    startRound();
+    return;
+  }
+  if (paintIndex < TASKS_PER_ROUND - 1) {
+    paintIndex++;
+    newPaintTask();
+    return;
+  }
+  // Alle 10 Aufgaben geschafft
+  roundDone = true;
+  paintTask.innerHTML = "🏆 <b>Geschafft!</b>";
+  paintMessage.textContent = `${paintStars} von ${TASKS_PER_ROUND} gleich beim ersten Mal richtig!`;
+  paintMessage.className = "message right";
+  paintNext.textContent = "Nochmal 🔁";
+  paintProgress.textContent = "";
+});
+
+paintCheck.addEventListener("click", checkPaint);
+paintLevel.addEventListener("change", startRound);
+
+// ---------- Tabs ----------
+const tabs = document.querySelectorAll(".tab");
+const modes = {
+  try: document.getElementById("modeTry"),
+  quiz: document.getElementById("modeQuiz"),
+  paint: document.getElementById("modePaint")
+};
+
+function setMode(newMode) {
+  mode = newMode;
+  tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.mode === mode));
+  for (const key in modes) modes[key].classList.toggle("hidden", key !== mode);
+  thermo.classList.toggle("paintable", mode === "paint");
+  thermo.classList.remove("empty");
+
+  if (mode === "try") showTemp();
+  if (mode === "quiz") newQuestion();
+  if (mode === "paint") startRound();
+}
+
+tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
+
+// ---------- Start ----------
+buildScale();
+showTemp();

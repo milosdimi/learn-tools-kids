@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uhr lesen üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🕐 Uhr lesen</h1>
+
+  <main class="layout">
+    <!-- Die Uhr (wird von JavaScript gezeichnet) -->
+    <section class="box sticky-mobile">
+      <svg id="clock" class="clock" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="big-value" id="timeDigital">3:00 Uhr</div>
+      <div class="time-words" id="timeWords">Drei Uhr</div>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="try">✏️ Probieren</button>
+        <button class="tab" data-mode="read">🎯 Ablesen</button>
+        <button class="tab" data-mode="set">🔧 Stellen</button>
+      </div>
+
+      <p class="legend">
+        <span class="dot-red"></span> kurzer Zeiger = <b>Stunden</b><br>
+        <span class="dot-blue"></span> langer Zeiger = <b>Minuten</b>
+      </p>
+
+      <div class="row hidden" id="levelRow">
+        <select id="level">
+          <option value="60">Leicht (volle Stunden)</option>
+          <option value="30">Halbe Stunden</option>
+          <option value="15">Viertelstunden</option>
+          <option value="5">Schwer (5 Minuten)</option>
+        </select>
+      </div>
+
+      <!-- Aufgabe beim Stellen -->
+      <p class="task hidden" id="task"></p>
+
+      <!-- Zeiger stellen (Probieren + Stellen) -->
+      <div id="setControls">
+        <div class="row">
+          <span class="set-label red">Stunde</span>
+          <button class="step" id="hourMinus">−</button>
+          <button class="step" id="hourPlus">+</button>
+        </div>
+        <div class="row" id="minuteRow">
+          <span class="set-label blue">Minuten</span>
+          <button class="step" id="minMinus">−</button>
+          <button class="step" id="minPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Antworten beim Ablesen -->
+      <div class="choices hidden" id="choices"></div>
+
+      <p class="message" id="message"></p>
+
+      <button class="go hidden" id="checkBtn">Prüfen</button>
+
+      <div class="hidden" id="quizExtra">
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="minHelp" checked> Minuten-Zahlen zeigen
+      </label>
+    </section>
+  </main>
+
+  <script src="uhr.js"></script>
+</body>
+</html>

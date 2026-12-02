@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meterstab üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>📏 Meterstab</h1>
+
+  <main class="layout column">
+    <!-- Der Meterstab (wird von JavaScript gezeichnet) -->
+    <section class="box wide sticky-mobile">
+      <p class="rotate-hint">📱 Tipp: Dreh das Handy quer – dann ist der Meterstab größer!</p>
+      <svg id="ruler" viewBox="0 0 1040 135" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="big-value" id="bigValue">0 cm</div>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" id="tabTry">✏️ Ausprobieren</button>
+        <button class="tab" id="tabQuiz">🎯 Messen üben</button>
+      </div>
+
+      <!-- Modus 1: Ausprobieren -->
+      <div class="mode" id="modeTry">
+        <p class="hint">Wie lang soll der Stift sein? Tipp eine Zahl von <b>1</b> bis <b>100</b>:</p>
+        <div class="row">
+          <button class="step" id="minusBtn">−</button>
+          <input type="text" inputmode="none" autocomplete="off" id="lenInput" value="15">
+          <button class="step" id="plusBtn">+</button>
+        </div>
+        <p class="message" id="tryMessage"></p>
+        <div id="padTry"></div>
+        <button class="go" id="showBtn">Zeigen!</button>
+      </div>
+
+      <!-- Modus 2: Messen üben -->
+      <div class="mode hidden" id="modeQuiz">
+        <p class="hint">Wie lang ist der Stift? Lies am Meterstab ab!</p>
+        <div class="row">
+          <select id="level">
+            <option value="10">Leicht (10er)</option>
+            <option value="5">Mittel (5er)</option>
+            <option value="1">Schwer (jede Zahl)</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="text" inputmode="none" autocomplete="off" id="answerInput" placeholder="?">
+          <span class="unit">cm</span>
+        </div>
+        <p class="message" id="quizMessage"></p>
+        <div id="padQuiz"></div>
+        <button class="go" id="checkBtn">Prüfen</button>
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="numpad.js"></script>
+  <script src="meterstab.js"></script>
+</body>
+</html>

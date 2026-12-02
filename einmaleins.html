@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Einmaleins üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>✖️ Einmaleins</h1>
+
+  <main class="layout">
+    <!-- Aufgabe + Punktefeld -->
+    <section class="box sticky-mobile">
+      <div class="big-value" id="taskText">3 · 4 = 12</div>
+      <div class="dots" id="dots"></div>
+      <p class="sum-line" id="sumLine"></p>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" id="tabTry">✏️ Ausprobieren</button>
+        <button class="tab" id="tabQuiz">🎯 Rechnen üben</button>
+      </div>
+
+      <!-- Modus 1: Ausprobieren -->
+      <div class="mode" id="modeTry">
+        <p class="hint">Mach mehr oder weniger Reihen mit + und −:</p>
+        <div class="row">
+          <span class="set-label">Wie oft?</span>
+          <button class="step" id="aMinus">−</button>
+          <span class="factor" id="aValue">3</span>
+          <button class="step" id="aPlus">+</button>
+        </div>
+        <div class="row">
+          <span class="set-label">Wie viele?</span>
+          <button class="step" id="bMinus">−</button>
+          <span class="factor" id="bValue">4</span>
+          <button class="step" id="bPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Modus 2: Rechnen üben -->
+      <div class="mode hidden" id="modeQuiz">
+        <p class="hint">Welche Reihen willst du üben?</p>
+        <div class="row-picker" id="rowPicker"></div>
+        <div class="row">
+          <input type="text" inputmode="none" autocomplete="off" id="answerInput" placeholder="?">
+        </div>
+        <p class="message" id="quizMessage"></p>
+        <div id="padQuiz"></div>
+        <button class="go" id="checkBtn">Prüfen</button>
+        <button class="help" id="helpBtn">💡 Punkte zeigen</button>
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="numpad.js"></script>
+  <script src="einmaleins.js"></script>
+</body>
+</html>

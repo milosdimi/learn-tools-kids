@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kompass üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🧭 Kompass</h1>
+
+  <main class="layout">
+    <!-- Der Kompass (wird von JavaScript gezeichnet) -->
+    <section class="box sticky-mobile">
+      <svg id="compass" class="compass" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"></svg>
+      <p class="merk">Merkspruch: <b>N</b>ie <b>O</b>hne <b>S</b>eife <b>W</b>aschen</p>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" id="tabTry">✏️ Ausprobieren</button>
+        <button class="tab" id="tabQuiz">🎯 Richtung raten</button>
+      </div>
+
+      <p class="hint" id="hint">Klick auf eine Richtung. Der rote Pfeil dreht sich dorthin.</p>
+
+      <div class="row hidden" id="levelRow">
+        <label for="level">Stufe:</label>
+        <select id="level">
+          <option value="1">Leicht (N, O, S, W)</option>
+          <option value="2">Mittel (auch NO, SO, SW, NW)</option>
+          <option value="3">Schwer (nur N ist zu sehen)</option>
+        </select>
+      </div>
+
+      <!-- Knöpfe so angeordnet wie auf dem Kompass -->
+      <div class="dir-grid">
+        <button class="dir diag" data-dir="NW">NW</button>
+        <button class="dir" data-dir="N">N</button>
+        <button class="dir diag" data-dir="NO">NO</button>
+        <button class="dir" data-dir="W">W</button>
+        <span class="dir-center">🧭</span>
+        <button class="dir" data-dir="O">O</button>
+        <button class="dir diag" data-dir="SW">SW</button>
+        <button class="dir" data-dir="S">S</button>
+        <button class="dir diag" data-dir="SO">SO</button>
+      </div>
+
+      <p class="message" id="message"></p>
+
+      <div class="hidden" id="quizExtra">
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="kompass.js"></script>
+</body>
+</html>

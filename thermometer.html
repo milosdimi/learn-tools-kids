@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermometer üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🌡️ Thermometer</h1>
+
+  <main class="layout side">
+    <!-- Das Thermometer -->
+    <section class="box">
+      <div class="thermo">
+        <div class="scale" id="scale"></div>
+        <div class="tube">
+          <div class="mercury" id="mercury"></div>
+        </div>
+        <div class="bulb" id="bulb"></div>
+      </div>
+      <div class="big-value" id="bigValue">0 °C</div>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="try">✏️ Probieren</button>
+        <button class="tab" data-mode="quiz">🎯 Ablesen</button>
+        <button class="tab" data-mode="paint">🖍️ Anmalen</button>
+      </div>
+
+      <!-- Modus 1: Ausprobieren -->
+      <div class="mode" id="modeTry">
+        <p class="hint">Tipp eine Zahl von <b>-50</b> bis <b>50</b>:</p>
+        <div class="row">
+          <button class="step" id="minusBtn">−</button>
+          <input type="text" inputmode="none" autocomplete="off" id="tempInput" value="0">
+          <button class="step" id="plusBtn">+</button>
+        </div>
+        <p class="message" id="tryMessage"></p>
+        <div id="padTry"></div>
+        <button class="go" id="showBtn">Zeigen!</button>
+      </div>
+
+      <!-- Modus 2: Ablesen üben -->
+      <div class="mode hidden" id="modeQuiz">
+        <p class="hint">Wie warm ist es? Lies ab!</p>
+        <div class="row">
+          <select id="level">
+            <option value="10">Leicht (10er)</option>
+            <option value="5">Mittel (5er)</option>
+            <option value="1">Schwer (jede Zahl)</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="text" inputmode="none" autocomplete="off" id="answerInput" placeholder="?">
+          <span class="unit">°C</span>
+        </div>
+        <p class="message" id="quizMessage"></p>
+        <div id="padQuiz"></div>
+        <button class="go" id="checkBtn">Prüfen</button>
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+
+      <!-- Modus 3: Anmalen (wie die Hausübung) -->
+      <div class="mode hidden" id="modePaint">
+        <p class="task" id="paintTask"></p>
+        <p class="hint">Tipp oder wisch auf das Thermometer. Mit ▼ ▲ stellst du es genau ein.</p>
+        <div class="row">
+          <button class="step" id="paintDown">▼</button>
+          <button class="step" id="paintUp">▲</button>
+        </div>
+        <div class="row">
+          <select id="paintLevel">
+            <option value="10">Leicht (10er)</option>
+            <option value="5">Mittel (5er)</option>
+            <option value="1">Schwer (jede Zahl)</option>
+          </select>
+        </div>
+        <p class="message" id="paintMessage"></p>
+        <button class="go" id="paintCheck">Fertig! Prüfen</button>
+        <button class="next hidden" id="paintNext">Nächste Aufgabe ➜</button>
+        <p class="score" id="paintProgress"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="numpad.js"></script>
+  <script src="thermometer.js"></script>
+</body>
+</html>

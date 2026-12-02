@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geld zählen üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>💶 Geld zählen</h1>
+
+  <main class="layout column">
+    <!-- Der Tisch mit dem Geld -->
+    <section class="box wide sticky-mobile">
+      <div class="tray" id="tray"></div>
+      <div class="big-value" id="bigValue">0 €</div>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" id="tabTry">✏️ Ausprobieren</button>
+        <button class="tab" id="tabQuiz">🎯 Zählen üben</button>
+      </div>
+
+      <!-- Modus 1: Ausprobieren -->
+      <div class="mode" id="modeTry">
+        <p class="hint">Tipp auf das Geld – es kommt auf den Tisch. Tipp auf dem Tisch drauf – dann ist es wieder weg.</p>
+        <div class="palette" id="palette"></div>
+        <button class="next" id="clearBtn">🧹 Tisch leer machen</button>
+      </div>
+
+      <!-- Modus 2: Zählen üben -->
+      <div class="mode hidden" id="modeQuiz">
+        <p class="hint">Wie viel Geld liegt auf dem Tisch?</p>
+        <div class="row">
+          <select id="level">
+            <option value="1">Leicht (Euro bis 20 €)</option>
+            <option value="2">Mittel (Euro bis 100 €)</option>
+            <option value="3">Cent (bis 1 €)</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="text" inputmode="none" autocomplete="off" id="answerInput" placeholder="?">
+          <span class="unit" id="unit">€</span>
+        </div>
+        <p class="message" id="quizMessage"></p>
+        <div id="padQuiz"></div>
+        <button class="go" id="checkBtn">Prüfen</button>
+        <button class="next" id="nextBtn">Neue Aufgabe ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="numpad.js"></script>
+  <script src="geld.js"></script>
+</body>
+</html>
