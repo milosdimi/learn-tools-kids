@@ -23,6 +23,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | 🌡️ **Thermometer** | Temperatur ablesen und anmalen (bis 0 blau, über 0 rot), Teile beschriften, Theorie als Lückentext (Schulbuch-Skala −10 bis +40 °C oder groß −50 bis +50 °C) |
 | 🧊 **Kalt oder warm?** | Bilder ansehen und entscheiden: kalt oder warm (Runden mit 10 Bildern) |
 | 🚦 **Verkehrszeichen** | Schilder aus dem Heft (Österreich) erkennen und nach Gefahren-, Verbots- und Gebotszeichen sortieren |
+| 🐄 **Tiere am Bauernhof** | Mit Resi, der Kuh: Kuh-Quiz, Tierfamilien (Kuh, Stier, Kalb …), Tierstimmen, was uns Tiere geben |
 | 🌍 **Erdteile** | Weltkarte mit 7 Erdteilen, Tiere zuordnen, wo ist es warm/kalt (Äquator, Pole) |
 | 🧭 **Kompass** | Himmelsrichtungen N, O, S, W und NO, SO, SW, NW |
 

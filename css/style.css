@@ -2084,3 +2084,64 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   .learn-row { grid-template-columns: 1fr 64px auto; gap: 6px 8px; }
   .learn-name { grid-column: 1 / -1; }
 }
+
+/* =========================================================
+   Tiere am Bauernhof (Resi, die Kuh)
+   ========================================================= */
+.farm-card { width: 640px; }
+
+.farm-meadow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 170px;
+  margin: 8px 0 4px;
+  border-radius: 18px;
+  background: linear-gradient(#e3f2fd 0%, #e3f2fd 55%, #a5d6a7 55%, #81c784 100%);
+}
+.farm-meadow.small { min-height: 130px; }
+
+.resi {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 7.5rem;
+  line-height: 1.1;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+}
+.resi.wiggle { animation: resi-wiggle 0.7s ease-in-out; }
+
+@keyframes resi-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg) scale(1.05); }
+  45% { transform: rotate(7deg) scale(1.08); }
+  70% { transform: rotate(-4deg); }
+}
+
+.resi-says {
+  position: relative;
+  margin: 10px auto 0;
+  padding: 12px 16px;
+  max-width: 460px;
+  border: 3px solid #a5d6a7;
+  border-radius: 18px;
+  background: #f1f8e9;
+  font-size: 1.15rem;
+}
+
+.farm-emoji { font-size: 5.5rem; line-height: 1.2; }
+.farm-info { min-height: 1.4em; margin: 6px 0 0; color: #2e7d32; font-size: 1.05rem; }
+.cow-card td:first-child { white-space: nowrap; font-weight: bold; }
+.cow-card td, .cow-card td:last-child { text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .resi.wiggle { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .resi { font-size: 5.5rem; }
+  .farm-meadow { min-height: 130px; }
+  .farm-meadow.small { min-height: 105px; }
+  .farm-emoji { font-size: 4.2rem; }
+}

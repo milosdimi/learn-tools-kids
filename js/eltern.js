@@ -17,6 +17,7 @@ const GAMES = [
   { key: "kaltwarm",    icon: "🧊", name: "Kalt oder warm?" },
   { key: "verkehr",     icon: "🚦", name: "Verkehrszeichen" },
   { key: "kompass",     icon: "🧭", name: "Kompass" },
+  { key: "tiere",       icon: "🐄", name: "Tiere am Bauernhof" },
   { key: "erdteile",    icon: "🌍", name: "Erdteile" }
 ];
 

@@ -232,6 +232,22 @@ const MAKERS = {
       options: ["Namenwort", "Tunwort", "Wiewort"], answer: KINDS[kind].name, tip: KIND_TIP };
   },
 
+  tiere() {
+    const f = pick([["Kuh", "von der", "Kalb"], ["Schwein", "vom", "Ferkel"], ["Pferd", "vom", "Fohlen"],
+      ["Schaf", "vom", "Lamm"], ["Huhn", "vom", "Küken"], ["Ziege", "von der", "Kitz"]]);
+    if (rnd() < 0.5) {
+      return { emoji: "🐄", game: "Tiere", task: `Wie heißt das Kind ${f[1]} <b>${f[0]}</b>?`,
+        options: shuffle(shuffle(["Kalb", "Ferkel", "Fohlen", "Lamm", "Küken", "Kitz"].filter((k) => k !== f[2])).slice(0, 3).concat(f[2])),
+        answer: f[2], tip: `Das Wort fängt mit „${f[2].slice(0, 2)}“ an.` };
+    }
+    const v = pick([["Kuh", "muht", "🐄"], ["Hund", "bellt", "🐕"], ["Katze", "miaut", "🐈"], ["Hahn", "kräht", "🐓"],
+      ["Ente", "quakt", "🦆"], ["Pferd", "wiehert", "🐎"], ["Schwein", "grunzt", "🐖"]]);
+    const art = { Kuh: "Die", Hund: "Der", Katze: "Die", Hahn: "Der", Ente: "Die", Pferd: "Das", Schwein: "Das" }[v[0]];
+    return { emoji: v[2], game: "Tiere", task: `Was macht ${art.toLowerCase()} <b>${v[0]}</b>?`,
+      options: shuffle(shuffle(["muht", "bellt", "miaut", "kräht", "quakt", "wiehert", "grunzt"].filter((x) => x !== v[1])).slice(0, 3).concat(v[1])),
+      answer: v[1], tip: "Mach das Geräusch vom Tier nach!" };
+  },
+
   oesterreich() {
     return { emoji: "📍", game: "Erdteile", task: "In welchem Erdteil liegt <b>Österreich</b>?",
       options: shuffle(["Europa", "Asien", "Afrika", "Nordamerika"]),
