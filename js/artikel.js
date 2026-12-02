@@ -71,7 +71,7 @@ function showTask() {
   });
   next.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
   updateProgress();
-  flow.start();
+  flow.start(`Begleiter „${item.art}“`);
 }
 
 function check(a, btn) {

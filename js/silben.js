@@ -69,7 +69,8 @@ function showTask() {
   }
   next.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
   updateProgress();
-  flow.start();
+  const syl = Woerter.count(item);
+  flow.start(`Wörter mit ${syl} ${syl === 1 ? "Silbe" : "Silben"}`);
 }
 
 function check(n, btn) {

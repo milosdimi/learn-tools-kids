@@ -94,7 +94,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
-  flow.start();
+  flow.start(`${b}er-Reihe`);
 }
 
 function showHelp() {

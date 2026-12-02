@@ -189,7 +189,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
-  flow.start();
+  flow.start({ 10: "Länge ablesen in 10er-Schritten", 5: "Länge ablesen in 5er-Schritten", 1: "Länge ablesen (jede Zahl)" }[step]);
 }
 
 function checkAnswer() {

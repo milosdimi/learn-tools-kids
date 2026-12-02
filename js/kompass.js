@@ -140,7 +140,8 @@ function newQuestion() {
   rotateTo(d.deg, true);
   message.textContent = "Wohin zeigt der rote Pfeil?";
   message.className = "message";
-  flow.start();
+  flow.start((d.key.length === 2 ? "Zwischen-Richtungen (NO, SO, SW, NW)" : "Haupt-Richtungen (N, O, S, W)")
+    + (levelSelect.value === "3" ? " – nur N sichtbar" : ""));
 }
 
 function checkAnswer(key, btn) {

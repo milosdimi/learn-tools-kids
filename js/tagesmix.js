@@ -285,7 +285,7 @@ function startRound(daily) {
   // Startwert aus dem Datum, z. B. 20261202
   rnd = daily ? makeRng(parseInt(today.replace(/-/g, ""), 10)) : Math.random;
   const keys = shuffle(Object.keys(MAKERS)).slice(0, TASKS_PER_ROUND);
-  round = keys.map((k) => MAKERS[k]());
+  round = keys.map((k) => ({ ...MAKERS[k](), src: k === "oesterreich" ? "erdteile" : k }));
   rnd = Math.random;
   index = 0;
   stars = 0;
@@ -316,7 +316,7 @@ function showTask() {
   qChoices.classList.remove("hidden");
   qNext.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
   updateProgress();
-  flow.start();
+  flow.start("Aufgaben im Tagesmix", q.src);
 }
 
 function updateProgress() {

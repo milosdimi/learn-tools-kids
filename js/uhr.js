@@ -289,6 +289,12 @@ function updateScore() {
   document.getElementById("total").textContent = total;
 }
 
+// Für den Elternbereich: welche Art von Uhrzeit?
+function timeTopic(t) {
+  const m = norm(t) % 60;
+  return m === 0 ? "Volle Stunden" : m === 30 ? "Halbe Stunden" : m % 15 === 0 ? "Viertelstunden" : "5-Minuten-Schritte";
+}
+
 // ---------- Neue Aufgabe ----------
 function newQuestion() {
   const step = level();
@@ -303,7 +309,7 @@ function newQuestion() {
     showText(false);
     showChoices();
     message.textContent = "Wie spät ist es?";
-    readFlow.start();
+    readFlow.start(timeTopic(target) + " ablesen");
   }
 
   if (mode === "set") {
@@ -314,7 +320,7 @@ function newQuestion() {
     task.innerHTML = `Stell die Uhr auf:<br><b>${words(target)}</b> (${digital(target)} Uhr)`;
     minuteRow.classList.toggle("hidden", step === 60);
     showText(false);
-    setFlow.start();
+    setFlow.start(timeTopic(target) + " stellen");
   }
 }
 

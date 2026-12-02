@@ -329,7 +329,9 @@ function newQuestion() {
       qChoices.appendChild(btn);
     });
   }
-  flow.start();
+  flow.start(question.type === "map" ? "Warm und kalt auf der Weltkarte"
+    : question.type === "choice" ? "Tiere: warm oder kalt?"
+    : question.key.startsWith("a") ? "Tiere den Erdteilen zuordnen" : "Erdteile auf der Karte finden");
 }
 
 function done(text) {

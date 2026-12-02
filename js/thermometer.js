@@ -144,7 +144,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
-  quizFlow.start();
+  quizFlow.start(quizTemp < 0 ? "Ablesen: Minus-Grade" : "Ablesen: Plus-Grade");
 }
 
 const quizFlow = Fun.task({
@@ -315,7 +315,7 @@ function newPaintTask() {
   paintTask.innerHTML = `Mal an: <b>${withSign(temp)} °C</b>`;
   paintMessage.textContent = "";
   paintMessage.className = "message";
-  paintFlow.start();
+  paintFlow.start(temp < 0 ? "Anmalen: Minus-Grade" : "Anmalen: Plus-Grade");
   updateProgress();
 }
 

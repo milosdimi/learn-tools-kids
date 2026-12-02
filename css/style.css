@@ -2054,3 +2054,33 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   .streak-text { font-size: 0.95rem; }
   .streak-day { width: 32px; }
 }
+
+/* =========================================================
+   Lernstand (Elternbereich)
+   ========================================================= */
+.learn-note { color: #666; font-size: 0.95rem; margin-top: 0; }
+.learn-empty { color: #666; font-style: italic; }
+.learn-title { margin: 16px 0 6px; font-size: 1.1rem; }
+.learn-title.weak { color: #c62828; }
+.learn-title.good { color: #2e7d32; }
+
+.learn-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 64px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+.learn-name { font-size: 0.95rem; }
+.learn-bar { height: 12px; border-radius: 999px; background: #eee; overflow: hidden; }
+.learn-bar i { display: block; height: 100%; border-radius: 999px; background: #43a047; }
+.learn-row.weak .learn-bar i { background: #fb8c00; }
+.learn-num { font-size: 0.85rem; color: #555; white-space: nowrap; }
+.learn-link { font-size: 0.85rem; font-weight: bold; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .learn-row { grid-template-columns: 1fr 64px auto; gap: 6px 8px; }
+  .learn-name { grid-column: 1 / -1; }
+}

@@ -103,7 +103,8 @@ function showTask() {
   }
   next.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
   updateProgress();
-  flow.start();
+  flow.start({ nomen: "Namenwörter erkennen", verb: "Tunwörter erkennen", adj: "Wiewörter erkennen" }[q.answer.kind]
+    + (q.type === "find" ? " (finden)" : ""));
 }
 
 function check(ok, btn, picked) {

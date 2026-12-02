@@ -7,7 +7,7 @@
 //     Dann holen sich alle Geräte die neuen Dateien.
 // =========================================================
 
-const VERSION = "v13";
+const VERSION = "v14";
 const CACHE = "lernspiele-" + VERSION;
 
 const FILES = [

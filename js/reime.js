@@ -100,7 +100,7 @@ function showTask() {
   });
   next.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
   updateProgress();
-  flow.start();
+  flow.start(q.type === "match" ? "Reimwort finden" : "Was reimt sich nicht?");
 }
 
 function check(opt, btn) {

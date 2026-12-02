@@ -198,7 +198,12 @@ function newQuestion() {
     btn.addEventListener("click", () => check(opt, btn));
     qChoices.appendChild(btn);
   });
-  flow.start();
+  const k = String(question.key);
+  flow.start(mode === "days" ? "Wochentage (gestern, morgen …)"
+    : mode === "seasons" ? "Jahreszeiten"
+    : k.startsWith("days") ? "Wie viele Tage hat der Monat?"
+    : k.startsWith("season") ? "Monate und Jahreszeiten"
+    : "Monate der Reihe nach");
 }
 
 function check(opt, btn) {

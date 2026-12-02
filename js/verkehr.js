@@ -290,7 +290,7 @@ function newNameQuestion() {
 
   nameMessage.textContent = "";
   nameMessage.className = "message";
-  nameFlow.start();
+  nameFlow.start("Schilder benennen");
 }
 
 function checkName(sign, btn) {
@@ -351,7 +351,7 @@ function newSortQuestion() {
   sortButtons.querySelectorAll(".sort-btn").forEach((b) => b.classList.remove("correct", "wrong"));
   sortMessage.textContent = "";
   sortMessage.className = "message";
-  sortFlow.start();
+  sortFlow.start(`Sortieren: ${CATS[sortSign.cat].name}`);
 }
 
 function checkSort(cat, btn) {

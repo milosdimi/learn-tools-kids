@@ -104,7 +104,8 @@ function newFind() {
   findTask.innerHTML = `Tipp auf die <b>${n}</b>!`;
   findMessage.textContent = "";
   findMessage.className = "message";
-  findFlow.start();
+  findFlow.start({ all: "Zahlen finden (alle Zahlen sichtbar)", tens: "Zahlen finden (nur Zehner sichtbar)",
+    none: "Zahlen finden (ohne Zahlen)" }[findLevel.value]);
 }
 
 function checkFind(n) {
@@ -179,6 +180,10 @@ function makeNeighbor(level) {
   const kinds = { one: ["before", "after"], ten: ["plus10", "minus10"], tens: ["tenBefore", "tenAfter"] };
   const list = level === "mix" ? [].concat(...Object.values(kinds)) : kinds[level];
   const kind = list[rand(0, list.length - 1)];
+  return { ...neighborOf(kind), kind };
+}
+
+function neighborOf(kind) {
 
   if (kind === "before") {
     const n = rand(2, 100);
@@ -259,7 +264,10 @@ function newAsk() {
   answerInput.value = "";
   askMessage.textContent = "";
   askMessage.className = "message";
-  askFlow.start();
+  askFlow.start(mode === "calc"
+    ? { easy: "Plus/Minus ohne Zehnerübergang", tens: "Plus/Minus mit ganzen Zehnern", cross: "Plus/Minus mit Zehnerübergang" }[askLevel.value]
+    : { before: "Nachbarzahlen", after: "Nachbarzahlen", plus10: "10 mehr / 10 weniger", minus10: "10 mehr / 10 weniger",
+        tenBefore: "Nachbarzehner", tenAfter: "Nachbarzehner" }[question.kind]);
 }
 
 function checkAsk() {

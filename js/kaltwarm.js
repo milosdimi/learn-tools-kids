@@ -81,6 +81,7 @@ function answer(choice, btn) {
   if (solved || roundDone) return;
   const item = current();
 
+  if (firstTry) Fun.record("kaltwarm", item.answer === "kalt" ? "Kalte Dinge erkennen" : "Warme Dinge erkennen", choice === item.answer);
   if (choice === item.answer) {
     solved = true;
     if (firstTry) stars++;

@@ -137,7 +137,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
-  flow.start();
+  flow.start({ 1: "Euro zählen bis 20 €", 2: "Euro zählen bis 100 €", 3: "Cent zählen bis 1 €" }[levelSelect.value]);
 }
 
 function checkAnswer() {

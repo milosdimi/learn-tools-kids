@@ -67,6 +67,23 @@ const Fun = (() => {
     toast({ emoji: sticker.e, title: "Neuer Sticker!", text: `${sticker.name} – ab ins Album ➜`, href: "sticker.html" });
   }
 
+  // ---------- Lernstand: pro Thema die letzten 20 Aufgaben ----------
+  // "1" = gleich beim 1. Versuch richtig, "0" = erst mit Fehler
+  const LEARN_KEY = "lernstand";
+  const LEARN_KEEP = 20;
+
+  function learnData() {
+    try { return JSON.parse(localStorage.getItem(LEARN_KEY)) || {}; }
+    catch { return {}; }
+  }
+
+  function record(game, topic, ok) {
+    const all = learnData();
+    const g = all[game] || (all[game] = {});
+    g[topic] = ((g[topic] || "") + (ok ? "1" : "0")).slice(-LEARN_KEEP);
+    try { localStorage.setItem(LEARN_KEY, JSON.stringify(all)); } catch { /* egal */ }
+  }
+
   // ---------- Tage-Serie: an welchen Tagen wurde geübt? ----------
   const SERIE_KEY = "serie";
 
@@ -131,7 +148,7 @@ const Fun = (() => {
   }
 
   function resetStars() {
-    try { localStorage.removeItem(STAR_KEY); localStorage.removeItem(SEEN_KEY); localStorage.removeItem(SERIE_KEY); } catch { /* egal */ }
+    try { localStorage.removeItem(STAR_KEY); localStorage.removeItem(SEEN_KEY); localStorage.removeItem(SERIE_KEY); localStorage.removeItem(LEARN_KEY); } catch { /* egal */ }
   }
 
   // ---------- Einstellungen (Elternbereich) ----------
@@ -218,23 +235,36 @@ const Fun = (() => {
   // ---------- Gleicher Ablauf in allen Spielen ----------
   // Aufgabe → Antwort → Prüfen → (richtig) → Weiter
   //   const t = Fun.task({ check: prüfenKnopf, next: weiterKnopf });
-  //   t.start()  bei jeder neuen Aufgabe
+  //   t.start(thema)  bei jeder neuen Aufgabe, z. B. t.start("7er-Reihe")
   //   t.miss()   bei falscher Antwort – gibt zurück, der wievielte Fehler es war
   //   t.solve()  bei richtiger Antwort
+  // Mit Thema merkt sich das Spiel für den Elternbereich, ob der 1. Versuch richtig war.
   function task({ check = null, next }) {
     let misses = 0;
+    let topic = null;
+    let game = GAME;
+    let counted = false;
+    const count = (ok) => {
+      if (topic && !counted) record(game, topic, ok);
+      counted = true;
+    };
     return {
-      start() {
+      start(newTopic = null, forGame = GAME) {
         misses = 0;
+        topic = newTopic;
+        game = forGame;
+        counted = false;
         if (check) check.classList.remove("hidden");
         next.classList.add("hidden");
       },
       miss() {
         misses++;
+        count(false);
         wrong();
         return misses;
       },
       solve() {
+        count(true);
         right();
         if (check) check.classList.add("hidden");
         next.classList.remove("hidden");
@@ -392,6 +422,7 @@ const Fun = (() => {
     right, wrong, party, task, hint, speak,
     stars: allStars, resetStars, settings, saveSettings,
     STICKERS, STICKER_THEMES, STAR_STEP, SEEN_KEY, totalStars, stickerCount, serie,
+    record, learnData,
     hasVoice: () => !!voice
   };
 })();
