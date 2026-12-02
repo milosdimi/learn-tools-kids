@@ -8,6 +8,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 |---|---|
 | 🕐 **Uhr** | Uhrzeit ablesen und Zeiger stellen (volle, halbe, Viertelstunden, 5 Minuten) |
 | ✖️ **Einmaleins** | Malrechnen mit Punktefeld als Hilfe, Reihen frei wählbar |
+| 💯 **Hunderterfeld** | Zahlen bis 100 entdecken und finden, Nachbarzahlen, Plus und Minus bis 100 |
 | 💶 **Geld** | Euro und Cent zählen |
 | 📏 **Meterstab** | Längen ablesen von 1 bis 100 cm (1 m = 100 cm) |
 | 🌡️ **Thermometer** | Temperatur ablesen und anmalen (bis 0 blau, über 0 rot), Teile beschriften, Theorie als Lückentext (Schulbuch-Skala −10 bis +40 °C oder groß −50 bis +50 °C) |

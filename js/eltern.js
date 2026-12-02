@@ -4,6 +4,7 @@
 const GAMES = [
   { key: "uhr",         icon: "🕐", name: "Uhr" },
   { key: "einmaleins",  icon: "✖️", name: "Einmaleins" },
+  { key: "hunderter",   icon: "💯", name: "Hunderterfeld" },
   { key: "geld",        icon: "💶", name: "Geld" },
   { key: "meterstab",   icon: "📏", name: "Meterstab" },
   { key: "thermometer", icon: "🌡️", name: "Thermometer" },

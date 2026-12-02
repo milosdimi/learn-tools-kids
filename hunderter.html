@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunderterfeld</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>💯 Hunderterfeld</h1>
+
+  <main class="layout">
+    <!-- Das Hunderterfeld -->
+    <section class="box grid-box">
+      <div class="hgrid" id="grid"></div>
+      <div class="h-info" id="info" data-say></div>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="try">👀 Entdecken</button>
+        <button class="tab" data-mode="find">👆 Finden</button>
+        <button class="tab" data-mode="ask">↔️ Nachbarn</button>
+        <button class="tab" data-mode="calc">➕ Rechnen</button>
+      </div>
+
+      <!-- Modus 1: Entdecken -->
+      <div class="mode" id="modeTry">
+        <p class="hint">Tipp auf eine Zahl im Hunderterfeld!</p>
+        <p class="hint-small">Jede Reihe hat 10 Zahlen. In jeder Reihe kommt ein Zehner dazu.</p>
+      </div>
+
+      <!-- Modus 2: Zahl finden -->
+      <div class="mode hidden" id="modeFind">
+        <div class="row">
+          <select id="findLevel">
+            <option value="all">Leicht (alle Zahlen)</option>
+            <option value="tens">Mittel (nur 10, 20, 30 …)</option>
+            <option value="none">Schwer (keine Zahlen)</option>
+          </select>
+        </div>
+        <p class="task" id="findTask"></p>
+        <p class="message" id="findMessage"></p>
+        <button class="next hidden" id="findNext">Weiter ➜</button>
+      </div>
+
+      <!-- Modus 3 + 4: Nachbarn und Rechnen (mit Zahlenfeld) -->
+      <div class="mode hidden" id="modeAsk">
+        <div class="row">
+          <select id="askLevel"></select>
+        </div>
+        <p class="task" id="askTask"></p>
+        <div class="row">
+          <input type="text" inputmode="none" autocomplete="off" id="answerInput" placeholder="?">
+        </div>
+        <p class="message" id="askMessage"></p>
+        <div id="pad"></div>
+        <button class="go" id="checkBtn">Prüfen</button>
+        <button class="next hidden" id="askNext">Weiter ➜</button>
+      </div>
+
+      <p class="score hidden" id="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="eltern.html">👪 Für Eltern</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/shared/fun.js"></script>
+  <script src="js/shared/numpad.js"></script>
+  <script src="js/hunderter.js"></script>
+  <script src="js/shared/pwa.js"></script>
+</body>
+</html>
