@@ -1825,3 +1825,55 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   .mix-visual { min-height: 100px; }
   .mix-clock { width: 140px; height: 140px; }
 }
+
+/* =========================================================
+   Deutsch: Silben + der/die/das
+   ========================================================= */
+.subject.german .subject-title { background: #ef6c00; }
+
+.word-big {
+  margin: 4px 0 0;
+  font-size: 2.6rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  color: #333;
+}
+
+.choices.four { grid-template-columns: repeat(4, 1fr); }
+.choices.four .choice { font-size: 1.6rem; padding: 10px 4px; }
+
+/* Silbenbögen unter dem Wort */
+.syl {
+  display: inline-block;
+  padding: 0 3px 8px;
+  margin: 0 1px;
+  border-bottom: 4px solid;
+  border-radius: 0 0 50% 50% / 0 0 18px 18px;
+}
+.syl.s0 { border-color: #e53935; }
+.syl.s1 { border-color: #1e88e5; }
+
+/* Tipp: Selbstlaute rot */
+.vowel { color: #e53935; text-decoration: underline; text-underline-offset: 6px; }
+
+/* Begleiter-Farben: der blau, die rot, das grün */
+.art-word.der { color: #1565c0; }
+.art-word.die { color: #c62828; }
+.art-word.das { color: #2e7d32; }
+.art-gap { color: #bbb; }
+
+.choice.art-der:not(.correct):not(.wrong) { background: #bbdefb; color: #0d47a1; }
+.choice.art-die:not(.correct):not(.wrong) { background: #ffcdd2; color: #b71c1c; }
+.choice.art-das:not(.correct):not(.wrong) { background: #c8e6c9; color: #1b5e20; }
+.choices.three .choice[class*="art-"] { font-size: 1.5rem; }
+
+.plural {
+  min-height: 1.4em;
+  margin: 2px 0 0;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+  .word-big { font-size: 2rem; }
+}

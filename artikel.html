@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>der, die, das</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🏷️ der, die oder das?</h1>
+
+  <main class="layout column">
+    <section class="panel mix-card">
+      <p class="hint">Welcher Begleiter passt? <b class="art-word der">der</b> · <b class="art-word die">die</b> · <b class="art-word das">das</b></p>
+      <div class="mix-progress" id="progress"></div>
+
+      <div class="mix-visual" id="visual"></div>
+      <p class="word-big" id="word" data-say></p>
+      <p class="plural" id="plural"></p>
+
+      <div class="choices three" id="choices"></div>
+      <p class="message" id="message"></p>
+      <button class="next hidden" id="next">Weiter ➜</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="eltern.html">👪 Für Eltern</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/shared/fun.js"></script>
+  <script src="js/shared/woerter.js"></script>
+  <script src="js/artikel.js"></script>
+  <script src="js/shared/pwa.js"></script>
+</body>
+</html>

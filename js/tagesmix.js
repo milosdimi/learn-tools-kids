@@ -200,6 +200,21 @@ const MAKERS = {
       tip: "Denk an die Weltkarte: Wo ist es heiß, wo ist Eis, wo ist Wüste?" };
   },
 
+  silben() {
+    const item = pick(WORDS);
+    const n = Woerter.count(item);
+    return { emoji: item.e, game: "Silben", task: `Wie viele Silben hat <b>${Woerter.word(item)}</b>?`,
+      options: ["1", "2", "3", "4"], answer: String(n),
+      tip: "Sprich das Wort langsam und klatsch bei jeder Silbe mit." };
+  },
+
+  artikel() {
+    const item = pick(WORDS);
+    return { emoji: item.e, game: "der, die, das", task: `Wie heißt es richtig? ___ <b>${Woerter.word(item)}</b>`,
+      options: ["der", "die", "das"], answer: item.art,
+      tip: item.art === "die" ? `Sag „eine ${Woerter.word(item)}“ – passt „eine“?` : `Man sagt „ein ${Woerter.word(item)}“ – also nicht die.` };
+  },
+
   oesterreich() {
     return { emoji: "📍", game: "Erdteile", task: "In welchem Erdteil liegt <b>Österreich</b>?",
       options: shuffle(["Europa", "Asien", "Afrika", "Nordamerika"]),

@@ -7,6 +7,8 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | Spiel | Was wird geübt? |
 |---|---|
 | 🎲 **Tagesmix** | Jeden Tag 10 gemischte Aufgaben aus allen Spielen, mit Pokal am Ende |
+| 👏 **Silben** | Silben klatschen und zählen, danach Silbenbögen wie im Heft |
+| 🏷️ **der, die, das** | Den richtigen Begleiter finden (der blau, die rot, das grün), mit Mehrzahl |
 | 🕐 **Uhr** | Uhrzeit ablesen und Zeiger stellen (volle, halbe, Viertelstunden, 5 Minuten) |
 | 📅 **Kalender** | Wochentage, Monate (mit „Jänner“), Tage im Monat, Jahreszeiten |
 | ✖️ **Einmaleins** | Malrechnen mit Punktefeld als Hilfe, Reihen frei wählbar |
