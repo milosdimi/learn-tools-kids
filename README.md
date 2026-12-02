@@ -10,7 +10,8 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 | ✖️ **Einmaleins** | Malrechnen mit Punktefeld als Hilfe, Reihen frei wählbar |
 | 💶 **Geld** | Euro und Cent zählen |
 | 📏 **Meterstab** | Längen ablesen von 1 bis 100 cm (1 m = 100 cm) |
-| 🌡️ **Thermometer** | Temperatur von −50 °C bis +50 °C ablesen und anmalen (bis 0 blau, über 0 rot) |
+| 🌡️ **Thermometer** | Temperatur ablesen und anmalen: bis 0 blau, über 0 rot (Schulbuch-Skala −10 bis +40 °C oder groß −50 bis +50 °C) |
+| 🚦 **Verkehrszeichen** | Schilder aus dem Heft (Österreich) erkennen und nach Gefahren-, Verbots- und Gebotszeichen sortieren |
 | 🧭 **Kompass** | Himmelsrichtungen N, O, S, W und NO, SO, SW, NW |
 
 Jedes Spiel hat einen Modus zum **Ausprobieren** und einen zum **Üben** mit Punkten und mehreren Schwierigkeitsstufen.

@@ -25,6 +25,14 @@
 
     <!-- Bedienung -->
     <section class="panel">
+      <div class="row range-row">
+        <label for="rangeSelect">Skala:</label>
+        <select id="rangeSelect">
+          <option value="school">📘 Schulbuch (−10 bis 40)</option>
+          <option value="big">Groß (−50 bis 50)</option>
+        </select>
+      </div>
+
       <div class="tabs">
         <button class="tab active" data-mode="try">✏️ Probieren</button>
         <button class="tab" data-mode="quiz">🎯 Ablesen</button>
@@ -33,7 +41,7 @@
 
       <!-- Modus 1: Ausprobieren -->
       <div class="mode" id="modeTry">
-        <p class="hint">Tipp eine Zahl von <b>-50</b> bis <b>50</b>:</p>
+        <p class="hint">Tipp eine Zahl von <b id="rangeText">-10 bis 40</b>:</p>
         <div class="row">
           <button class="step" id="minusBtn">−</button>
           <input type="text" inputmode="none" autocomplete="off" id="tempInput" value="0">

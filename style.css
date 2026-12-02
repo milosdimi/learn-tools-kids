@@ -7,7 +7,8 @@
 }
 
 :root {
-  --px: 5px;   /* Thermometer: Pixel pro Grad (auf dem Handy kleiner) */
+  --h: 500px;    /* Thermometer: Höhe der Skala (auf dem Handy kleiner) */
+  --zero: 0.5;   /* Thermometer: wo die 0-Linie liegt (wird von JS gesetzt) */
 }
 
 body {
@@ -275,7 +276,7 @@ select {
 .thermo {
   position: relative;
   width: 140px;
-  height: calc(var(--px) * 100 + 90px);
+  height: calc(var(--h) + 90px);
   margin: 0 auto;
 }
 
@@ -284,7 +285,7 @@ select {
   left: 0;
   top: 10px;
   width: 70px;
-  height: calc(var(--px) * 100);
+  height: var(--h);
 }
 
 .tick {
@@ -317,7 +318,7 @@ select {
   left: 75px;
   top: 0;
   width: 30px;
-  height: calc(var(--px) * 100 + 30px);
+  height: calc(var(--h) + 30px);
   background: #f4f4f4;
   border: 3px solid #999;
   border-bottom: none;
@@ -334,18 +335,18 @@ select {
   border-radius: 8px 8px 0 0;
   transition: height 0.8s ease;
   /* Wie im Schulbuch: bis zur 0-Linie blau, darüber rot.
-     Die 0-Linie liegt 50 Grad + 20px über dem Boden der Säule. */
+     Die 0-Linie liegt bei --zero der Skala + 20px über dem Boden der Säule. */
   background: linear-gradient(
     to top,
-    #1e88e5 calc(var(--px) * 50 + 20px),
-    #e53935 calc(var(--px) * 50 + 20px)
+    #1e88e5 calc(var(--h) * var(--zero) + 20px),
+    #e53935 calc(var(--h) * var(--zero) + 20px)
   );
 }
 
 .bulb {
   position: absolute;
   left: 60px;
-  top: calc(var(--px) * 100 + 20px);
+  top: calc(var(--h) + 20px);
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -353,6 +354,16 @@ select {
   background: #1e88e5;   /* die Kugel ist immer unter 0, also blau */
 }
 
+
+.range-row {
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+.range-row select {
+  flex: 1;
+  min-width: 0;   /* darf schmaler werden, damit nichts übersteht */
+}
 
 /* Anmalen-Modus: Thermometer ist leer und man kann darauf malen */
 .thermo.empty .bulb {
@@ -664,12 +675,105 @@ select {
   font-weight: bold;
 }
 
+/* ---------- Verkehrszeichen ---------- */
+
+.sign-box {
+  width: 340px;
+  max-width: 100%;
+}
+
+.sign-big {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.sign-big svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sign-name {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-top: 8px;
+  min-height: 1.3em;
+}
+
+.sign-info {
+  font-size: 1.1rem;
+  color: #555;
+  margin: 6px 0 0;
+  min-height: 1.4em;
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sign-btn {
+  padding: 6px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.sign-btn svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sign-btn.active { border-color: #ffca28; background: #fff8e1; }
+
+.cat-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 12px;
+  background: #f9f9f9;
+  font-size: 0.95rem;
+}
+
+.cat-card svg,
+.sort-btn svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: #333;
+  text-align: left;
+  border: none;
+  border-radius: 14px;
+  background: #e3f2fd;
+  cursor: pointer;
+}
+
+.sort-btn.correct { background: #43a047; color: white; }
+.sort-btn.wrong   { background: #e53935; color: white; }
+
 /* =========================================================
    Handy (und kleine Tablets)
    ========================================================= */
 
 @media (max-width: 700px), (max-height: 760px) {
-  :root { --px: 3.6px; }
+  :root { --h: 360px; }
 }
 
 @media (max-width: 700px) {
@@ -759,6 +863,14 @@ select {
   .tray   { min-height: 80px; gap: 6px; padding: 8px; }
   .note   { width: 78px; height: 44px; }
   .note b { font-size: 1.1rem; }
+
+  .range-row label { display: none; }
+
+  .sign-box  { width: 100%; }
+  .sign-big  { width: 120px; height: 120px; }
+  .sign-name { font-size: 1.2rem; margin-top: 4px; }
+  .sign-info { font-size: 0.95rem; }
+  .sort-btn  { padding: 8px; margin: 6px 0; font-size: 1rem; }
 
   .dot  { width: 15px; height: 15px; }
   .dots { gap: 4px; margin: 8px auto; }

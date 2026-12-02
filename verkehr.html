@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verkehrszeichen üben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🚦 Verkehrszeichen</h1>
+
+  <main class="layout">
+    <!-- Großes Schild -->
+    <section class="box sticky-mobile sign-box">
+      <div class="sign-big" id="signBig"></div>
+      <div class="sign-name" id="signName"></div>
+      <p class="sign-info" id="signInfo"></p>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="learn">📖 Lernen</button>
+        <button class="tab" data-mode="name">🎯 Wie heißt es?</button>
+        <button class="tab" data-mode="sort">🔺 Sortieren</button>
+      </div>
+
+      <!-- Modus 1: Lernen -->
+      <div class="mode" id="modeLearn">
+        <p class="hint">Tipp auf ein Schild!</p>
+        <div class="sign-grid" id="signGrid"></div>
+        <div id="catCards"></div>
+      </div>
+
+      <!-- Modus 2: Wie heißt das Schild? -->
+      <div class="mode hidden" id="modeName">
+        <p class="hint">Wie heißt dieses Schild?</p>
+        <div class="row">
+          <select id="nameSet">
+            <option value="book">📘 Schilder aus dem Heft</option>
+            <option value="all">Alle Schilder</option>
+          </select>
+        </div>
+        <div class="choices" id="nameChoices"></div>
+        <p class="message" id="nameMessage"></p>
+        <button class="next" id="nameNext">Nächstes Schild ➜</button>
+        <p class="score" id="nameScore"></p>
+      </div>
+
+      <!-- Modus 3: Sortieren -->
+      <div class="mode hidden" id="modeSort">
+        <p class="hint">Was für ein Schild ist das?</p>
+        <div id="sortButtons"></div>
+        <p class="message" id="sortMessage"></p>
+        <button class="next" id="sortNext">Nächstes Schild ➜</button>
+        <p class="score" id="sortScore"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="verkehr.js"></script>
+</body>
+</html>

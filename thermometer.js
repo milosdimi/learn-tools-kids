@@ -1,8 +1,12 @@
 // ---------- Einstellungen ----------
-// Die Größe (Pixel pro Grad) steht im CSS als --px,
-// damit das Thermometer auf dem Handy kleiner ist.
-const MIN = -50;
-const MAX = 50;
+// Zwei Skalen: wie im Schulbuch (-10 bis +40) oder groß (-50 bis +50).
+// Die Höhe der Skala steht im CSS als --h (auf dem Handy kleiner).
+const RANGES = {
+  school: { min: -10, max: 40 },
+  big:    { min: -50, max: 50 }
+};
+let MIN = -10;
+let MAX = 40;
 
 // ---------- Elemente ----------
 const scale = document.getElementById("scale");
@@ -21,9 +25,14 @@ let right = 0;
 let total = 0;
 let solved = false;
 
-// Position auf der Skala (von unten), passend zu --px
+// Anteil der Skala (0 = ganz unten, 1 = ganz oben)
+function frac(temp) {
+  return (temp - MIN) / (MAX - MIN);
+}
+
+// Position auf der Skala (von unten), passend zu --h
 function pos(temp) {
-  return `calc(${temp - MIN} * var(--px))`;
+  return `calc(var(--h) * ${frac(temp)})`;
 }
 
 // ---------- Skala bauen ----------
@@ -55,8 +64,8 @@ function buildScale() {
 // ---------- Thermometer anzeigen ----------
 // showNumber = false im Übungsmodus (Kind soll selbst ablesen)
 function setThermometer(temp, showNumber) {
-  // Röhrchen-Innenraum endet 20px unter der -50-Linie
-  mercury.style.height = `calc(${temp - MIN} * var(--px) + 20px)`;
+  // Röhrchen-Innenraum endet 20px unter der untersten Linie
+  mercury.style.height = `calc(var(--h) * ${frac(temp)} + 20px)`;
 
   // Die Farbe (unter 0 blau, über 0 rot) macht das CSS automatisch
   const isCold = temp <= 0;
@@ -92,7 +101,7 @@ function showTemp(silent) {
     return;
   }
   if (temp < MIN || temp > MAX) {
-    tryMessage.textContent = "Nur von -50 bis 50!";
+    tryMessage.textContent = `Nur von ${MIN} bis ${MAX}!`;
     return;
   }
 
@@ -259,7 +268,7 @@ function newPaintTask() {
   let temp;
   do {
     temp = MIN + Math.floor(Math.random() * (count + 1)) * step;
-  } while (temp === paintTarget || temp === MIN);   // -50 wäre zu einfach
+  } while (temp === paintTarget || temp === MIN);   // ganz unten wäre zu einfach
 
   paintTarget = temp;
   paintSolved = false;
@@ -356,6 +365,25 @@ function setMode(newMode) {
 
 tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
 
+// ---------- Skala umschalten ----------
+const rangeSelect = document.getElementById("rangeSelect");
+
+function setRange(key) {
+  MIN = RANGES[key].min;
+  MAX = RANGES[key].max;
+  scale.innerHTML = "";
+  buildScale();
+  thermo.style.setProperty("--zero", frac(0));   // wo die 0-Linie ist (für Blau/Rot)
+  document.getElementById("rangeText").textContent = `${MIN} bis ${MAX}`;
+  localStorage.setItem("thermoRange", key);      // Browser merkt sich die Wahl
+  rangeSelect.value = key;
+
+  const temp = parseInt(tempInput.value, 10);
+  if (isNaN(temp) || temp < MIN || temp > MAX) tempInput.value = 0;
+  setMode(mode);
+}
+
+rangeSelect.addEventListener("change", () => setRange(rangeSelect.value));
+
 // ---------- Start ----------
-buildScale();
-showTemp();
+setRange(RANGES[localStorage.getItem("thermoRange")] ? localStorage.getItem("thermoRange") : "school");
