@@ -1877,3 +1877,8 @@ body.can-speak .say-row:has(> :empty) .say-btn {
 @media (max-width: 700px) {
   .word-big { font-size: 2rem; }
 }
+
+/* Reime */
+.choices.rhyme .choice { font-size: 1.25rem; padding: 10px 6px; }
+.rhyme-emoji { display: block; font-size: 2.2rem; line-height: 1.2; }
+.rhyme-end { color: #e53935; text-decoration: underline; text-underline-offset: 6px; }

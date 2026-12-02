@@ -215,6 +215,16 @@ const MAKERS = {
       tip: item.art === "die" ? `Sag „eine ${Woerter.word(item)}“ – passt „eine“?` : `Man sagt „ein ${Woerter.word(item)}“ – also nicht die.` };
   },
 
+  reime() {
+    const g = pick(RHYMES);
+    const [a, b] = shuffle(g.words);
+    const wrongs = shuffle(RHYMES.filter((x) => x !== g)).slice(0, 3).map((x) => pick(x.words));
+    const label = ([e, w]) => `${e} ${w}`;
+    return { emoji: a[0], game: "Reime", task: `Was reimt sich auf <b>${a[1]}</b>?`,
+      options: shuffle([b, ...wrongs]).map(label), answer: label(b),
+      tip: `Hör auf das Ende: …${g.end}` };
+  },
+
   oesterreich() {
     return { emoji: "📍", game: "Erdteile", task: "In welchem Erdteil liegt <b>Österreich</b>?",
       options: shuffle(["Europa", "Asien", "Afrika", "Nordamerika"]),

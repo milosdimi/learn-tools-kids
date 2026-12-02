@@ -125,3 +125,38 @@ const Woerter = {
     return (Woerter.word(item).match(/(au|äu|eu|ei|ai|ie|aa|ee|oo|[aeiouäöüy])/gi) || []).length;
   }
 };
+
+// ---------- Reime ----------
+// Jede Gruppe reimt sich, "end" ist das gleiche Ende.
+const RHYMES = [
+  { end: "aus",   words: [["🏠", "Haus"], ["🐭", "Maus"]] },
+  { end: "und",   words: [["🐶", "Hund"], ["👄", "Mund"]] },
+  { end: "aum",   words: [["🌳", "Baum"], ["🫧", "Schaum"]] },
+  { end: "ose",   words: [["👖", "Hose"], ["🌹", "Rose"], ["🥫", "Dose"]] },
+  { end: "atze",  words: [["🐱", "Katze"], ["🐾", "Tatze"], ["👨‍🦲", "Glatze"]] },
+  { end: "uh",    words: [["🐮", "Kuh"], ["👟", "Schuh"]] },
+  { end: "ase",   words: [["🐰", "Hase"], ["👃", "Nase"], ["🏺", "Vase"]] },
+  { end: "iene",  words: [["🐝", "Biene"], ["🛤️", "Schiene"]] },
+  { end: "onne",  words: [["☀️", "Sonne"], ["🛢️", "Tonne"]] },
+  { end: "ein",   words: [["🦵", "Bein"], ["🪨", "Stein"], ["🐷", "Schwein"]] },
+  { end: "asche", words: [["👜", "Tasche"], ["🍾", "Flasche"]] },
+  { end: "anne",  words: [["🍳", "Pfanne"], ["🌲", "Tanne"], ["🛁", "Wanne"]] },
+  { end: "ad",    words: [["🚲", "Rad"], ["🛀", "Bad"]] },
+  { end: "iege",  words: [["🐐", "Ziege"], ["🪰", "Fliege"]] },
+  { end: "and",   words: [["✋", "Hand"], ["🏖️", "Sand"], ["🧱", "Wand"]] },
+  { end: "eis",   words: [["🍦", "Eis"], ["⭕", "Kreis"], ["🍚", "Reis"]] },
+  { end: "ahn",   words: [["🦷", "Zahn"], ["🐓", "Hahn"]] },
+  { end: "ot",    words: [["🍞", "Brot"], ["🔴", "rot"]] },
+  { end: "ocke",  words: [["🧦", "Socke"], ["🔔", "Glocke"]] },
+  { end: "uss",   words: [["💋", "Kuss"], ["🥜", "Nuss"]] },
+  { end: "icht",  words: [["💡", "Licht"], ["🙂", "Gesicht"]] },
+  { end: "urm",   words: [["🪱", "Wurm"], ["🗼", "Turm"]] },
+  { end: "ee",    words: [["❄️", "Schnee"], ["🍵", "Tee"], ["🍀", "Klee"], ["🧚", "Fee"]] },
+  { end: "uppe",  words: [["🍲", "Suppe"], ["🪆", "Puppe"]] }
+];
+
+// Wort mit farbigem Reim-Ende: Ma<b>us</b>
+function rhymeHtml(word, end) {
+  const cut = word.length - end.length;
+  return `${word.slice(0, cut)}<span class="rhyme-end">${word.slice(cut)}</span>`;
+}
