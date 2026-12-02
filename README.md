@@ -8,6 +8,7 @@ Einfache Lernspiele für die **2. Klasse Volksschule/Grundschule** – zum Üben
 |---|---|
 | 🎲 **Tagesmix** | Jeden Tag 10 gemischte Aufgaben aus allen Spielen, mit Pokal am Ende |
 | 🗂️ **Sticker-Album** | Für je 10 Sterne gibt es einen Sticker (60 Sticker in 6 Themen) |
+| 🔥 **Tage-Serie** | Wie viele Tage hintereinander geübt? Mit Wochenstreifen auf der Startseite |
 | 👏 **Silben** | Silben klatschen und zählen, danach Silbenbögen wie im Heft |
 | 🏷️ **der, die, das** | Den richtigen Begleiter finden (der blau, die rot, das grün), mit Mehrzahl |
 | 🎵 **Reime** | Was reimt sich auf …? und: Welches Wort reimt sich nicht? |

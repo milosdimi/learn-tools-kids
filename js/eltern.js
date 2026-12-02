@@ -75,12 +75,15 @@ function showStars() {
     return `<tr><td>${g.icon} ${g.name}</td><td>⭐ ${n}</td></tr>`;
   });
   rows.push(`<tr class="sum"><td>Zusammen</td><td>⭐ ${sum}</td></tr>`);
+  const s = Fun.serie();
+  rows.push(`<tr><td>🔥 Tage-Serie jetzt</td><td>${s.current} ${s.current === 1 ? "Tag" : "Tage"}</td></tr>`);
+  rows.push(`<tr><td>🏅 Längste Serie</td><td>${s.best} ${s.best === 1 ? "Tag" : "Tage"}</td></tr>`);
   rows.push(`<tr><td>🗂️ Sticker im Album</td><td>${Fun.stickerCount()} von ${Fun.STICKERS.length}</td></tr>`);
   document.getElementById("starTable").innerHTML = rows.join("");
 }
 
 document.getElementById("resetStars").addEventListener("click", () => {
-  if (!confirm("Wirklich alle Sterne löschen? Dann ist auch das Sticker-Album wieder leer. Das kann man nicht rückgängig machen.")) return;
+  if (!confirm("Wirklich alle Sterne löschen? Dann sind auch das Sticker-Album und die Tage-Serie wieder leer. Das kann man nicht rückgängig machen.")) return;
   Fun.resetStars();
   showStars();
   const msg = document.getElementById("resetMessage");

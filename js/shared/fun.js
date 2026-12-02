@@ -40,17 +40,78 @@ const Fun = (() => {
     return Math.min(STICKERS.length, Math.floor(totalStars() / STAR_STEP));
   }
 
-  // Kleine Meldung oben: "Neuer Sticker!"
-  function stickerToast(sticker) {
-    document.querySelector(".sticker-toast")?.remove();
-    const t = document.createElement("a");
+  // ---------- Kleine Meldungen oben (nacheinander, nie zwei gleichzeitig) ----------
+  const toastQueue = [];
+  let toastBusy = false;
+
+  function toast(item) {
+    toastQueue.push(item);
+    if (!toastBusy) nextToast();
+  }
+
+  function nextToast() {
+    const item = toastQueue.shift();
+    if (!item) { toastBusy = false; return; }
+    toastBusy = true;
+    const t = document.createElement(item.href ? "a" : "div");
     t.className = "sticker-toast";
-    t.href = "sticker.html";
-    t.innerHTML = `<span class="sticker-toast-emoji">${sticker.e}</span>
-      <span><b>Neuer Sticker!</b><br>${sticker.name} – ab ins Album ➜</span>`;
+    if (item.href) t.href = item.href;
+    t.innerHTML = `<span class="sticker-toast-emoji">${item.emoji}</span>
+      <span><b>${item.title}</b><br>${item.text}</span>`;
     document.body.appendChild(t);
-    setTimeout(() => t.classList.add("away"), 5000);
-    setTimeout(() => t.remove(), 5600);
+    setTimeout(() => t.classList.add("away"), 4000);
+    setTimeout(() => { t.remove(); nextToast(); }, 4600);
+  }
+
+  function stickerToast(sticker) {
+    toast({ emoji: sticker.e, title: "Neuer Sticker!", text: `${sticker.name} – ab ins Album ➜`, href: "sticker.html" });
+  }
+
+  // ---------- Tage-Serie: an welchen Tagen wurde geübt? ----------
+  const SERIE_KEY = "serie";
+
+  function dayKey(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function daysAgo(n) {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    return dayKey(d);
+  }
+
+  function loadSerie() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SERIE_KEY)) || {};
+      return { days: Array.isArray(s.days) ? s.days : [], best: s.best || 0 };
+    } catch { return { days: [], best: 0 }; }
+  }
+
+  // Tage hintereinander – bis heute, oder bis gestern (heute noch nicht geübt)
+  function serie() {
+    const { days, best } = loadSerie();
+    const set = new Set(days);
+    let start = set.has(daysAgo(0)) ? 0 : 1;
+    let count = 0;
+    while (set.has(daysAgo(start + count))) count++;
+    return { current: count, today: set.has(daysAgo(0)), best: Math.max(best, count), days: set };
+  }
+
+  // Beim ersten Stern des Tages aufrufen
+  function markDay() {
+    const s = loadSerie();
+    const today = dayKey();
+    if (s.days.includes(today)) return;
+    s.days = [...s.days, today].slice(-60);   // nur die letzten 60 Übungstage
+    const now = (() => {
+      const set = new Set(s.days);
+      let n = 0;
+      while (set.has(daysAgo(n))) n++;
+      return n;
+    })();
+    s.best = Math.max(s.best, now);
+    try { localStorage.setItem(SERIE_KEY, JSON.stringify(s)); } catch { /* egal */ }
+    if (now >= 2) toast({ emoji: "🔥", title: `${now} Tage hintereinander!`, text: "Super, du übst jeden Tag!" });
   }
 
   // ---------- Sterne ----------
@@ -60,16 +121,17 @@ const Fun = (() => {
   }
 
   function addStar() {
+    markDay();
     const before = stickerCount();
     const s = allStars();
     s[GAME] = (s[GAME] || 0) + 1;
     try { localStorage.setItem(STAR_KEY, JSON.stringify(s)); } catch { /* privat-Modus */ }
     const after = stickerCount();
-    if (after > before) setTimeout(() => stickerToast(STICKERS[after - 1]), 700);
+    if (after > before) stickerToast(STICKERS[after - 1]);
   }
 
   function resetStars() {
-    try { localStorage.removeItem(STAR_KEY); localStorage.removeItem(SEEN_KEY); } catch { /* egal */ }
+    try { localStorage.removeItem(STAR_KEY); localStorage.removeItem(SEEN_KEY); localStorage.removeItem(SERIE_KEY); } catch { /* egal */ }
   }
 
   // ---------- Einstellungen (Elternbereich) ----------
@@ -286,6 +348,29 @@ const Fun = (() => {
         : `${n} von ${STICKERS.length} Stickern · noch ⭐ ${STAR_STEP - (totalStars() % STAR_STEP)} bis zum nächsten`;
     }
 
+    // Tage-Serie mit Wochenstreifen
+    const streak = document.getElementById("streakBox");
+    if (streak) {
+      const s = serie();
+      if (s.days.size > 0) {
+        const text = s.today
+          ? `🔥 ${s.current} ${s.current === 1 ? "Tag" : "Tage"} hintereinander geübt!`
+          : s.current > 0
+            ? `🔥 ${s.current} ${s.current === 1 ? "Tag" : "Tage"} in Folge – übe heute, dann sind es ${s.current + 1}!`
+            : "🌱 Heute ist ein guter Tag für eine neue Serie!";
+        // Woche von Montag bis Sonntag
+        const names = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+        const todayIdx = (new Date().getDay() + 6) % 7;
+        const week = names.map((n, i) => {
+          const key = daysAgo(todayIdx - i);
+          const cls = (s.days.has(key) ? " done" : "") + (i === todayIdx ? " today" : "") + (i > todayIdx ? " later" : "");
+          return `<span class="streak-day${cls}"><b>${s.days.has(key) ? "🔥" : "·"}</b>${n}</span>`;
+        }).join("");
+        streak.innerHTML = `<span class="streak-text">${text}</span><span class="streak-week">${week}</span>`;
+        streak.classList.remove("hidden");
+      }
+    }
+
     const total = document.getElementById("starTotal");
     if (total && sum > 0) {
       total.textContent = `Du hast schon ⭐ ${sum} ${sum === 1 ? "Stern" : "Sterne"} gesammelt!`;
@@ -306,7 +391,7 @@ const Fun = (() => {
   return {
     right, wrong, party, task, hint, speak,
     stars: allStars, resetStars, settings, saveSettings,
-    STICKERS, STICKER_THEMES, STAR_STEP, SEEN_KEY, totalStars, stickerCount,
+    STICKERS, STICKER_THEMES, STAR_STEP, SEEN_KEY, totalStars, stickerCount, serie,
     hasVoice: () => !!voice
   };
 })();
