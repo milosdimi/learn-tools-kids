@@ -1649,3 +1649,95 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   .cal-info  { font-size: 1rem; }
   .month-tile { font-size: 0.85rem; }
 }
+
+/* ---------- Erdteile ---------- */
+
+.map-box {
+  flex: 1 1 640px;
+  max-width: 760px;
+  padding: 12px;
+}
+
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.world-map .ocean { fill: #b3e5fc; }
+
+.world-map .continent path {
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.world-map .continent:hover { filter: brightness(1.06); }
+.world-map .continent.active path { stroke: #f57f17; stroke-width: 4; }
+.world-map .continent.right { fill: #43a047; }
+.world-map .continent.wrong { fill: #e57373; }
+
+/* Diese Teile sollen Klicks nicht abfangen */
+.world-map .zones,
+.world-map .equator,
+.world-map text,
+.world-map .austria,
+.world-map #taps { pointer-events: none; }
+
+.world-map .equator {
+  stroke: #e53935;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 7;
+}
+
+.world-map .zones,
+.world-map .zone-labels { opacity: 0; transition: opacity 0.3s; }
+.world-map.show-zones .zones,
+.world-map.show-zones .zone-labels { opacity: 1; }
+/* Zonen liegen hinter den Erdteilen – darum volle Farben */
+.world-map .zone-cold { fill: #81c4f5; }
+.world-map .zone-hot  { fill: #ffcc80; }
+
+.world-map .map-name,
+.world-map .map-small {
+  font-family: "Andika", sans-serif;
+  font-weight: bold;
+  fill: #263238;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 4px;
+}
+
+.world-map .map-name  { font-size: 26px; text-anchor: middle; }
+.world-map .map-small { font-size: 17px; }
+.world-map .end       { text-anchor: end; }
+.world-map.hide-names .map-names { display: none; }
+
+.world-map .austria circle { fill: #e53935; stroke: white; stroke-width: 3; }
+
+.world-map .tap-mark {
+  font-size: 30px;
+  font-weight: bold;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 4px;
+}
+
+.world-map .tap-mark.ok { fill: #2e7d32; }
+.world-map .tap-mark.no { fill: #c62828; }
+
+.cal-emoji.small {
+  font-size: 3.5rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .map-box { flex-basis: 100%; padding: 6px; }
+  .world-map .map-name  { font-size: 34px; }
+  .world-map .map-small { font-size: 24px; }
+  .cal-emoji.small { font-size: 2.5rem; }
+}

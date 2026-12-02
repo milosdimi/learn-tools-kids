@@ -11,7 +11,8 @@ const GAMES = [
   { key: "thermometer", icon: "🌡️", name: "Thermometer" },
   { key: "kaltwarm",    icon: "🧊", name: "Kalt oder warm?" },
   { key: "verkehr",     icon: "🚦", name: "Verkehrszeichen" },
-  { key: "kompass",     icon: "🧭", name: "Kompass" }
+  { key: "kompass",     icon: "🧭", name: "Kompass" },
+  { key: "erdteile",    icon: "🌍", name: "Erdteile" }
 ];
 
 // ---------- Sperre ----------

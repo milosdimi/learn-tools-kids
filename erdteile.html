@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erdteile</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>🌍 Erdteile</h1>
+
+  <main class="layout">
+    <!-- Weltkarte -->
+    <section class="box map-box">
+      <svg id="map" class="world-map" viewBox="0 0 1000 500" role="img" aria-label="Weltkarte mit den 7 Erdteilen"></svg>
+    </section>
+
+    <!-- Bedienung -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="learn">👀 Entdecken</button>
+        <button class="tab" data-mode="find">👆 Finden</button>
+        <button class="tab" data-mode="climate">🌡️ Warm oder kalt?</button>
+      </div>
+
+      <!-- Modus 1: Entdecken -->
+      <div class="mode" id="modeLearn">
+        <p class="hint">Tipp auf einen Erdteil oder aufs Meer!</p>
+        <p class="cal-info" id="info" data-say></p>
+        <label class="check">
+          <input type="checkbox" id="zoneToggle"> Zeig mir, wo es warm und kalt ist
+        </label>
+        <ul class="cal-facts">
+          <li>Es gibt <b>7 Erdteile</b> (Kontinente).</li>
+          <li>Rund um den <b>Äquator</b> ist es heiß.</li>
+          <li>Beim <b>Nordpol</b> und beim <b>Südpol</b> ist es eiskalt.</li>
+        </ul>
+      </div>
+
+      <!-- Modus 2 + 3: Fragen -->
+      <div class="mode hidden" id="modeQuiz">
+        <div class="cal-emoji small" id="qEmoji">🌍</div>
+        <p class="task" id="qTask"></p>
+        <div class="choices hidden" id="qChoices"></div>
+        <p class="message" id="qMessage"></p>
+        <button class="next hidden" id="qNext">Weiter ➜</button>
+        <p class="score">⭐ <span id="right">0</span> von <span id="total">0</span> richtig</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="eltern.html">👪 Für Eltern</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/shared/fun.js"></script>
+  <script src="js/erdteile.js"></script>
+  <script src="js/shared/pwa.js"></script>
+</body>
+</html>
