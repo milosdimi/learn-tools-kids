@@ -1,0 +1,184 @@
+// Spaß für alle Spiele: Töne, Konfetti, Sterne sammeln und Vorlesen.
+//
+// Die Spiele rufen nur auf:
+//   Fun.right()  – richtige Antwort: Ton + Konfetti + 1 Stern
+//   Fun.wrong()  – falsche Antwort: sanfter Ton
+//   Fun.party()  – Runde geschafft: große Feier
+//
+// Alles bleibt auf dem Gerät (localStorage). Es wird nichts verschickt.
+
+const Fun = (() => {
+  // Name des Spiels aus der Adresse, z. B. "thermometer"
+  const GAME = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
+  const STAR_KEY = "sterne";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Sterne ----------
+  function allStars() {
+    try { return JSON.parse(localStorage.getItem(STAR_KEY)) || {}; }
+    catch { return {}; }
+  }
+
+  function addStar() {
+    const s = allStars();
+    s[GAME] = (s[GAME] || 0) + 1;
+    try { localStorage.setItem(STAR_KEY, JSON.stringify(s)); } catch { /* privat-Modus */ }
+  }
+
+  // ---------- Töne (werden im Browser erzeugt, keine Dateien) ----------
+  let audio = null;
+
+  function ctx() {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!audio) audio = new C();
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+
+  function tone(freq, start, dur, type = "sine", vol = 0.18) {
+    const a = ctx();
+    if (!a) return;
+    const o = a.createOscillator();
+    const g = a.createGain();
+    const t = a.currentTime + start;
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  // ---------- Konfetti ----------
+  const COLORS = ["#e53935", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#fb8c00"];
+
+  function confetti(count) {
+    if (reduceMotion) return;
+    const box = document.createElement("div");
+    box.className = "confetti";
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("i");
+      p.style.left = Math.random() * 100 + "%";
+      p.style.background = COLORS[i % COLORS.length];
+      p.style.animationDelay = Math.random() * 0.4 + "s";
+      p.style.animationDuration = 1.2 + Math.random() * 0.9 + "s";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      p.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 2600);
+  }
+
+  // ---------- Rückmeldungen ----------
+  function right() {
+    tone(660, 0, 0.15);
+    tone(880, 0.12, 0.3);
+    confetti(24);
+    addStar();
+  }
+
+  function wrong() {
+    tone(330, 0, 0.18, "triangle", 0.12);
+    tone(262, 0.16, 0.28, "triangle", 0.12);
+  }
+
+  function party() {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.13, 0.35));
+    confetti(80);
+  }
+
+  // ---------- Vorlesen ----------
+  // Nur Stimmen, die IM GERÄT eingebaut sind (localService) – damit kein Text
+  // an einen Online-Dienst geht. Ohne passende Stimme gibt es keinen Lautsprecher-Knopf.
+  let voice = null;
+
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    const de = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de") && v.localService);
+    voice = de.find((v) => v.lang === "de-AT") || de.find((v) => v.lang === "de-DE") || de[0] || null;
+    document.body.classList.toggle("can-speak", !!voice);
+  }
+
+  // Text so umbauen, dass er gut klingt
+  function forSpeech(text) {
+    return text
+      .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "")
+      .replace(/°\s*C/g, " Grad")
+      .replace(/(\d)\s*cm\b/g, "$1 Zentimeter")
+      .replace(/(\d)\s*m\b/g, "$1 Meter")
+      .replace(/(\d)\s*ct\b/g, "$1 Cent")
+      .replace(/±/g, " Plus-Minus ")
+      .replace(/[−-](?=\s*\d)/g, " minus ")
+      .replace(/\s·\s/g, " mal ")
+      .replace(/\s\+\s/g, " plus ")
+      .replace(/=\s*\?/g, " ist wie viel?")
+      .replace(/=/g, " ist ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function speak(text) {
+    if (!voice) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(forSpeech(text));
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }
+
+  // Vor jede Aufgabe / jeden Hinweis kommt ein 🔊-Knopf
+  function addSpeakers() {
+    document.querySelectorAll(".hint, .task, .message, [data-say]").forEach((el) => {
+      if (el.closest(".say-row")) return;
+      const row = document.createElement("div");
+      row.className = "say-row";
+      el.replaceWith(row);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "say-btn";
+      btn.setAttribute("aria-label", "Vorlesen");
+      btn.textContent = "🔊";
+      btn.addEventListener("click", () => speak(el.textContent));
+      row.append(btn, el);
+    });
+  }
+
+  // ---------- Startseite: Sterne auf den Karten ----------
+  function showStarsOnMenu() {
+    const s = allStars();
+    let sum = 0;
+    document.querySelectorAll("a.card").forEach((card) => {
+      const key = card.getAttribute("href").replace(".html", "");
+      const n = s[key] || 0;
+      sum += n;
+      if (n > 0) {
+        const b = document.createElement("span");
+        b.className = "card-stars";
+        b.textContent = "⭐ " + n;
+        card.appendChild(b);
+      }
+    });
+    const total = document.getElementById("starTotal");
+    if (total && sum > 0) {
+      total.textContent = `Du hast schon ⭐ ${sum} ${sum === 1 ? "Stern" : "Sterne"} gesammelt!`;
+      total.classList.remove("hidden");
+    }
+  }
+
+  // ---------- Start ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    addSpeakers();
+    showStarsOnMenu();
+    if ("speechSynthesis" in window) {
+      pickVoice();
+      speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  });
+
+  return { right, wrong, party, speak, stars: allStars };
+})();

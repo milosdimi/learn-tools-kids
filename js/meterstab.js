@@ -203,11 +203,13 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
+    Fun.right();
     showValue(quizLen, true);
   } else {
     const tip = answer < quizLen ? "Der Stift ist länger ➡️" : "Der Stift ist kürzer ⬅️";
     quizMessage.textContent = "Nicht ganz. " + tip;
     quizMessage.className = "message wrong";
+    Fun.wrong();
   }
 
   document.getElementById("right").textContent = right;

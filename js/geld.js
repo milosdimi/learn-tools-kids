@@ -154,11 +154,13 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
+    Fun.right();
     drawTray(true);
   } else {
     const tip = answerCents < quizSum ? "Es ist mehr." : "Es ist weniger.";
     quizMessage.textContent = "Nicht ganz. " + tip + " Fang mit dem großen Geld an!";
     quizMessage.className = "message wrong";
+    Fun.wrong();
   }
 
   document.getElementById("right").textContent = right;

@@ -88,6 +88,7 @@ function answer(choice, btn) {
     kwEmoji.classList.add(item.answer === "kalt" ? "is-cold" : "is-warm");
     kwMessage.textContent = `🎉 Richtig! Das ist ${item.answer}.`;
     kwMessage.className = "message right";
+    Fun.right();
     kwInfo.textContent = item.info;
     kwNext.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Nächstes Bild ➜";
     kwNext.classList.remove("hidden");
@@ -97,6 +98,7 @@ function answer(choice, btn) {
     btn.classList.add("wrong");
     kwMessage.textContent = "Nicht ganz – überleg nochmal!";
     kwMessage.className = "message wrong";
+    Fun.wrong();
   }
 }
 
@@ -120,6 +122,7 @@ kwNext.addEventListener("click", () => {
   kwInfo.textContent = "";
   kwMessage.textContent = `${stars} von ${TASKS_PER_ROUND} gleich beim ersten Mal richtig!`;
   kwMessage.className = "message right";
+  Fun.party();
   kwNext.textContent = "Nochmal 🔁";
   kwProgress.textContent = "";
 });

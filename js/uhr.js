@@ -217,6 +217,7 @@ function checkChoice(t, btn) {
     btn.classList.add("correct");
     message.textContent = "🎉 Super! Richtig!";
     message.className = "message right";
+    Fun.right();
     showText(true);
   } else {
     btn.classList.add("wrong");
@@ -229,6 +230,7 @@ function checkChoice(t, btn) {
     }
     message.textContent = "Nicht ganz. " + tip;
     message.className = "message wrong";
+    Fun.wrong();
   }
   updateScore();
 }
@@ -243,13 +245,16 @@ function checkSet() {
     solved = true;
     message.textContent = "🎉 Super! Die Uhr stimmt!";
     message.className = "message right";
+    Fun.right();
     showText(true);
   } else if (norm(shown) % 60 === target % 60) {
     message.textContent = "Die Minuten stimmen! Jetzt noch den kurzen Zeiger (Stunde) richtig stellen.";
     message.className = "message wrong";
+    Fun.wrong();
   } else {
     message.textContent = "Nicht ganz. Schau auf den langen blauen Zeiger (Minuten)!";
     message.className = "message wrong";
+    Fun.wrong();
   }
   updateScore();
 }

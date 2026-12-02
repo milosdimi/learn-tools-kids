@@ -113,6 +113,7 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
+    Fun.right();
     taskText.textContent = `${a} · ${b} = ${a * b}`;
     drawDots(true);
     sumLine.textContent = additionLine();
@@ -120,6 +121,7 @@ function checkAnswer() {
     const tip = answer < a * b ? "Es ist mehr." : "Es ist weniger.";
     quizMessage.textContent = "Nicht ganz. " + tip + " Tipp auf 💡 für Hilfe.";
     quizMessage.className = "message wrong";
+    Fun.wrong();
   }
 
   document.getElementById("right").textContent = right;

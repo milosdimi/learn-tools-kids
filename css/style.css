@@ -1273,3 +1273,85 @@ body.theory-mode .cloze { font-size: 1.25rem; }
 @media (max-width: 700px) and (orientation: portrait) {
   .rotate-hint { display: block; }
 }
+
+/* ---------- Vorlesen, Konfetti, Sterne (js/shared/fun.js) ---------- */
+
+.say-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.say-row > :not(.say-btn) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.say-btn {
+  display: none;               /* nur zeigen, wenn das Gerät vorlesen kann */
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #e3f2fd;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.say-btn:active { transform: scale(0.92); }
+
+body.can-speak .say-btn { display: inline-block; }
+
+/* leere oder versteckte Texte: kein Knopf */
+body.can-speak .say-row:has(> .hidden) .say-btn,
+body.can-speak .say-row:has(> :empty) .say-btn {
+  display: none;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.confetti i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--drift), 105vh) rotate(var(--spin));
+    opacity: 0.6;
+  }
+}
+
+.card { position: relative; }
+
+.card-stars {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #fff8e1;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #8d6e00;
+}
+
+.star-total {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #8d6e00;
+  margin: 0;
+}

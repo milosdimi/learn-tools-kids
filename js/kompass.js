@@ -151,10 +151,12 @@ function checkAnswer(key, btn) {
     btn.classList.add("correct");
     message.innerHTML = `🎉 Richtig! Das ist <b>${quizDir.name}</b>.`;
     message.className = "message right";
+    Fun.right();
   } else {
     btn.classList.add("wrong");
     message.innerHTML = `Nicht ganz – ${key} ist ${findDir(key).name}. Versuch es nochmal!`;
     message.className = "message wrong";
+    Fun.wrong();
   }
 
   document.getElementById("right").textContent = right;

@@ -300,11 +300,13 @@ function checkName(sign, btn) {
     btn.classList.add("correct");
     nameMessage.textContent = "🎉 Super! Richtig!";
     nameMessage.className = "message right";
+    Fun.right();
     showBig(nameSign, true);
   } else {
     btn.classList.add("wrong");
     nameMessage.textContent = "Nicht ganz – schau nochmal genau!";
     nameMessage.className = "message wrong";
+    Fun.wrong();
   }
   document.getElementById("nameScore").textContent = `⭐ ${nameRight} von ${nameTotal} richtig`;
 }
@@ -351,11 +353,13 @@ function checkSort(cat, btn) {
     btn.classList.add("correct");
     sortMessage.textContent = "🎉 Richtig! " + CATS[cat].rhyme;
     sortMessage.className = "message right";
+    Fun.right();
     showBig(sortSign, true);
   } else {
     btn.classList.add("wrong");
     sortMessage.textContent = "Nicht ganz. Schau auf die Form und die Farbe!";
     sortMessage.className = "message wrong";
+    Fun.wrong();
   }
   document.getElementById("sortScore").textContent = `⭐ ${sortRight} von ${sortTotal} richtig`;
 }

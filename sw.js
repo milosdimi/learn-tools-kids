@@ -7,7 +7,7 @@
 //     Dann holen sich alle Geräte die neuen Dateien.
 // =========================================================
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "lernspiele-" + VERSION;
 
 const FILES = [
@@ -27,6 +27,7 @@ const FILES = [
   "js/shared/numpad.js",
   "js/shared/wordgame.js",
   "js/shared/pwa.js",
+  "js/shared/fun.js",
   "js/uhr.js",
   "js/einmaleins.js",
   "js/geld.js",

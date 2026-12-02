@@ -162,12 +162,14 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
+    Fun.right();
     setThermometer(quizTemp, true);
   } else {
     let tip = answer < quizTemp ? "Es ist wärmer ⬆️" : "Es ist kälter ⬇️";
     if (quizTemp < 0 && answer > 0) tip = "Es ist unter 0! Drück ± für das Minus.";
     quizMessage.textContent = "Nicht ganz. " + tip;
     quizMessage.className = "message wrong";
+    Fun.wrong();
   }
 
   document.getElementById("right").textContent = right;
@@ -309,6 +311,7 @@ function checkPaint() {
     if (firstTry) paintStars++;
     paintMessage.textContent = "🎉 Super! Genau richtig!";
     paintMessage.className = "message right";
+    Fun.right();
     setThermometer(painted, true);           // jetzt die Zahl zeigen
     paintCheck.classList.add("hidden");
     paintNext.classList.remove("hidden");
@@ -325,6 +328,7 @@ function checkPaint() {
   if (paintTarget > 0 && painted < 0) tip = "Es ist über 0 – es muss auch Rot dabei sein! ⬆️";
   paintMessage.textContent = `Du hast bis ${withSign(painted)} gemalt. ${tip}`;
   paintMessage.className = "message wrong";
+  Fun.wrong();
 }
 
 paintNext.addEventListener("click", () => {
@@ -342,6 +346,7 @@ paintNext.addEventListener("click", () => {
   paintTask.innerHTML = "🏆 <b>Geschafft!</b>";
   paintMessage.textContent = `${paintStars} von ${TASKS_PER_ROUND} gleich beim ersten Mal richtig!`;
   paintMessage.className = "message right";
+  Fun.party();
   paintNext.textContent = "Nochmal 🔁";
   paintProgress.textContent = "";
 });

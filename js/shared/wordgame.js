@@ -106,10 +106,13 @@ function wordGameMessage(result, messageEl) {
       : `Es fehlen noch ${result.empty} Wörter.`;
     messageEl.className = "message";
   } else if (result.right === result.total) {
+    const already = messageEl.classList.contains("right");
     messageEl.textContent = "🎉 Alles richtig! Super!";
     messageEl.className = "message right";
+    if (!already) Fun.right();
   } else {
     messageEl.textContent = `${result.right} von ${result.total} richtig. Ändere die roten Wörter!`;
     messageEl.className = "message wrong";
+    Fun.wrong();
   }
 }
