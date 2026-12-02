@@ -1,0 +1,12 @@
+# Einstellungen für den Apache-Server (cPanel)
+
+# Richtiger Dateityp für das App-Manifest
+AddType application/manifest+json .webmanifest
+
+# Service Worker nie lange zwischenspeichern,
+# damit Updates (neue VERSION in sw.js) sofort ankommen
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

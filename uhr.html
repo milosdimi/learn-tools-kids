@@ -9,6 +9,11 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
   <a class="back" href="index.html">← Zurück</a>
@@ -79,6 +84,19 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
   <script src="js/uhr.js"></script>
+  <script src="js/shared/pwa.js"></script>
 </body>
 </html>

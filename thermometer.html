@@ -9,6 +9,11 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
   <a class="back" href="index.html">← Zurück</a>
@@ -123,19 +128,20 @@
         <button class="next" id="partsReset">Nochmal 🔁</button>
       </div>
 
-      <!-- Modus 5: Theorie (Lückentext aus dem Heft) -->
+      <!-- Modus 5: Theorie (Lückentext – eigener Text, gleiche Lernwörter wie im Heft) -->
       <div class="mode hidden" id="modeTheory">
         <h2 class="sub">Das Thermometer</h2>
         <p class="hint">Tipp auf eine Lücke und dann auf das richtige Wort.</p>
         <div class="cloze" id="theoryText">
-          <p>Mit einem <button class="gap" data-answer="Thermometer"></button> können wir die
-            <button class="gap" data-answer="Temperatur"></button> messen. Die Temperatur sagt uns, wie
-            <button class="gap" data-answer="kalt"></button> oder <button class="gap" data-answer="warm"></button> etwas ist.</p>
-          <p>Der <button class="gap" data-answer="Gefrierpunkt"></button> ist die genaue Temperatur, bei der aus einer
-            Flüssigkeit ein fester Stoff wird. Bei normalem Wasser liegt diese Grenze genau bei 0 Grad Celsius
-            (<button class="gap" data-answer="0 °C"></button>). Also Wasser wird zu <button class="gap" data-answer="Eis"></button>.</p>
-          <p>Wasser kocht bei <button class="gap" data-answer="100 Grad Celsius"></button> (100 °C).
-            Diese genaue Temperatur nennt man den <button class="gap" data-answer="Siedepunkt"></button>.</p>
+          <p>Ein <button class="gap" data-answer="Thermometer"></button> ist ein Messgerät. Damit messen wir die
+            <button class="gap" data-answer="Temperatur"></button>. Die Temperatur zeigt uns, wie
+            <button class="gap" data-answer="kalt"></button> oder <button class="gap" data-answer="warm"></button> es ist.</p>
+          <p>Wird Wasser sehr kalt, wird es fest und hart – es wird zu <button class="gap" data-answer="Eis"></button>.
+            Das passiert bei <button class="gap" data-answer="0 °C"></button>.
+            Diese Temperatur heißt <button class="gap" data-answer="Gefrierpunkt"></button>.</p>
+          <p>Wird Wasser sehr heiß, beginnt es zu kochen und zu blubbern. Das passiert bei
+            <button class="gap" data-answer="100 Grad Celsius"></button>.
+            Diese Temperatur heißt <button class="gap" data-answer="Siedepunkt"></button>.</p>
         </div>
         <div class="word-bank" id="theoryBank"></div>
         <p class="message" id="theoryMessage"></p>
@@ -159,8 +165,21 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
   <script src="js/shared/numpad.js"></script>
   <script src="js/shared/wordgame.js"></script>
   <script src="js/thermometer.js"></script>
+  <script src="js/shared/pwa.js"></script>
 </body>
 </html>
