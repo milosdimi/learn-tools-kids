@@ -88,18 +88,33 @@ function createWordGame(root, bank) {
     return { right, empty, total: gaps.length };
   }
 
+  // Tipp: eine leere oder falsche Lücke mit dem richtigen Wort füllen
+  function revealOne() {
+    const gap = gaps.find((g) => g.dataset.value !== g.dataset.answer);
+    if (!gap) return;
+    const word = gap.dataset.answer;
+    gaps.forEach((g) => { if (g !== gap && g.dataset.value === word) clear(g); });
+    fill(gap, word);
+    gap.classList.add("right");
+    updateBank();
+    select(nextEmpty());
+  }
+
   function reset() {
+    game.misses = 0;
     gaps.forEach(clear);
     buildBank();
     select(gaps[0]);
   }
 
+  const game = { check, reset, revealOne, misses: 0 };
   reset();
-  return { check, reset };
+  return game;
 }
 
 // Fertige Rückmeldung für eine "message"-Zeile
-function wordGameMessage(result, messageEl) {
+// game (optional): ab dem 2. Fehler wird ein Wort als Hilfe eingesetzt
+function wordGameMessage(result, messageEl, game) {
   if (result.empty > 0) {
     messageEl.textContent = result.empty === 1
       ? "Es fehlt noch 1 Wort."
@@ -114,5 +129,9 @@ function wordGameMessage(result, messageEl) {
     messageEl.textContent = `${result.right} von ${result.total} richtig. Ändere die roten Wörter!`;
     messageEl.className = "message wrong";
     Fun.wrong();
+    if (game && ++game.misses >= 2) {
+      game.revealOne();
+      Fun.hint(messageEl, "Ein Wort habe ich dir richtig eingesetzt (grün).");
+    }
   }
 }

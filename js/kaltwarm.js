@@ -90,7 +90,7 @@ function answer(choice, btn) {
     kwMessage.className = "message right";
     Fun.right();
     kwInfo.textContent = item.info;
-    kwNext.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Nächstes Bild ➜";
+    kwNext.textContent = index === TASKS_PER_ROUND - 1 ? "Ergebnis ansehen 🏆" : "Weiter ➜";
     kwNext.classList.remove("hidden");
     kwProgress.textContent = `Bild ${index + 1} von ${TASKS_PER_ROUND} · ⭐ ${stars}`;
   } else {

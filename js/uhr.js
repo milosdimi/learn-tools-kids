@@ -25,6 +25,28 @@ let target = null;       // richtige Uhrzeit der Aufgabe
 let solved = false;
 let right = 0;
 let total = 0;
+const nextBtn = document.getElementById("nextBtn");
+const readFlow = Fun.task({ next: nextBtn });
+const setFlow = Fun.task({ check: checkBtn, next: nextBtn });
+
+// Tipp zum langen Zeiger: worauf zeigt er, was heißt das?
+function minuteTip(t) {
+  const m = norm(t) % 60;
+  const num = m === 0 ? 12 : m / 5;
+  const meaning = { 0: "eine volle Stunde", 15: "Viertel nach", 30: "halb", 45: "Viertel vor" }[m]
+    || `${m} Minuten nach der vollen Stunde`;
+  return `Der lange Zeiger zeigt auf die ${num}. Das heißt: ${meaning}.`;
+}
+
+// Tipp zum kurzen Zeiger
+function hourTip(t) {
+  const m = norm(t) % 60;
+  const h = hourOf(t);
+  const next = h === 12 ? 1 : h + 1;
+  if (m === 0) return `Der kurze Zeiger zeigt genau auf die ${h}.`;
+  return `Der kurze Zeiger steht zwischen ${h} und ${next}.` +
+    (m >= 25 ? ` Bei „halb“ und „vor“ sagt man schon die ${next}.` : "");
+}
 
 // ---------- Hilfsfunktionen ----------
 function svg(name, attrs) {
@@ -217,10 +239,11 @@ function checkChoice(t, btn) {
     btn.classList.add("correct");
     message.textContent = "🎉 Super! Richtig!";
     message.className = "message right";
-    Fun.right();
+    readFlow.solve();
     showText(true);
   } else {
     btn.classList.add("wrong");
+    btn.disabled = true;
     let tip;
     if (t % 60 === target % 60) {
       tip = "Schau auf den kurzen roten Zeiger (Stunde)!";
@@ -230,7 +253,9 @@ function checkChoice(t, btn) {
     }
     message.textContent = "Nicht ganz. " + tip;
     message.className = "message wrong";
-    Fun.wrong();
+    if (readFlow.miss() >= 2) {
+      Fun.hint(message, t % 60 === target % 60 ? hourTip(target) : minuteTip(target));
+    }
   }
   updateScore();
 }
@@ -245,16 +270,16 @@ function checkSet() {
     solved = true;
     message.textContent = "🎉 Super! Die Uhr stimmt!";
     message.className = "message right";
-    Fun.right();
+    setFlow.solve();
     showText(true);
   } else if (norm(shown) % 60 === target % 60) {
     message.textContent = "Die Minuten stimmen! Jetzt noch den kurzen Zeiger (Stunde) richtig stellen.";
     message.className = "message wrong";
-    Fun.wrong();
+    if (setFlow.miss() >= 2) Fun.hint(message, hourTip(target));
   } else {
     message.textContent = "Nicht ganz. Schau auf den langen blauen Zeiger (Minuten)!";
     message.className = "message wrong";
-    Fun.wrong();
+    if (setFlow.miss() >= 2) Fun.hint(message, minuteTip(target));
   }
   updateScore();
 }
@@ -278,6 +303,7 @@ function newQuestion() {
     showText(false);
     showChoices();
     message.textContent = "Wie spät ist es?";
+    readFlow.start();
   }
 
   if (mode === "set") {
@@ -288,10 +314,11 @@ function newQuestion() {
     task.innerHTML = `Stell die Uhr auf:<br><b>${words(target)}</b> (${digital(target)} Uhr)`;
     minuteRow.classList.toggle("hidden", step === 60);
     showText(false);
+    setFlow.start();
   }
 }
 
-document.getElementById("nextBtn").addEventListener("click", newQuestion);
+nextBtn.addEventListener("click", newQuestion);
 levelSelect.addEventListener("change", newQuestion);
 checkBtn.addEventListener("click", checkSet);
 

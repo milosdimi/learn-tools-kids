@@ -265,6 +265,7 @@ let nameSign = null;
 let nameSolved = false;
 let nameRight = 0;
 let nameTotal = 0;
+const nameFlow = Fun.task({ next: document.getElementById("nameNext") });
 
 function nameList() {
   return nameSet.value === "book" ? SIGNS.filter((s) => s.book) : SIGNS;
@@ -289,6 +290,7 @@ function newNameQuestion() {
 
   nameMessage.textContent = "";
   nameMessage.className = "message";
+  nameFlow.start();
 }
 
 function checkName(sign, btn) {
@@ -300,13 +302,19 @@ function checkName(sign, btn) {
     btn.classList.add("correct");
     nameMessage.textContent = "🎉 Super! Richtig!";
     nameMessage.className = "message right";
-    Fun.right();
+    nameFlow.solve();
     showBig(nameSign, true);
   } else {
     btn.classList.add("wrong");
+    btn.disabled = true;
     nameMessage.textContent = "Nicht ganz – schau nochmal genau!";
     nameMessage.className = "message wrong";
-    Fun.wrong();
+    if (nameFlow.miss() >= 2) {
+      const first = `Der Name fängt mit „${title(nameSign.name).charAt(0)}“ an.`;
+      Fun.hint(nameMessage, nameSign.cat
+        ? `Es ist ein ${CATS[nameSign.cat].name} (${CATS[nameSign.cat].rule}). ${first}`
+        : first);
+    }
   }
   document.getElementById("nameScore").textContent = `⭐ ${nameRight} von ${nameTotal} richtig`;
 }
@@ -321,6 +329,7 @@ let sortSign = null;
 let sortSolved = false;
 let sortRight = 0;
 let sortTotal = 0;
+const sortFlow = Fun.task({ next: document.getElementById("sortNext") });
 
 function buildSortButtons() {
   const examples = { gefahr: "achtung", verbot: "fahrverbot", gebot: "geradeaus" };
@@ -342,6 +351,7 @@ function newSortQuestion() {
   sortButtons.querySelectorAll(".sort-btn").forEach((b) => b.classList.remove("correct", "wrong"));
   sortMessage.textContent = "";
   sortMessage.className = "message";
+  sortFlow.start();
 }
 
 function checkSort(cat, btn) {
@@ -353,13 +363,15 @@ function checkSort(cat, btn) {
     btn.classList.add("correct");
     sortMessage.textContent = "🎉 Richtig! " + CATS[cat].rhyme;
     sortMessage.className = "message right";
-    Fun.right();
+    sortFlow.solve();
     showBig(sortSign, true);
   } else {
     btn.classList.add("wrong");
     sortMessage.textContent = "Nicht ganz. Schau auf die Form und die Farbe!";
     sortMessage.className = "message wrong";
-    Fun.wrong();
+    sortFlow.miss();
+    // Nur 3 Antworten – darum gleich beim 1. Fehler die Merkregel zeigen
+    Fun.hint(sortMessage, "Dreieck mit rotem Rand = Gefahr · rund und rot = Verbot · rund und blau = Gebot.");
   }
   document.getElementById("sortScore").textContent = `⭐ ${sortRight} von ${sortTotal} richtig`;
 }

@@ -13,6 +13,10 @@ let b = 4;              // wie viele (Punkte pro Reihe)
 let solved = false;
 let right = 0;
 let total = 0;
+const flow = Fun.task({
+  check: document.getElementById("checkBtn"),
+  next: document.getElementById("nextBtn")
+});
 
 // ---------- Punktefeld ----------
 // a Reihen mit je b Punkten. Ab dem 6. Punkt blau (5er-Bündel wie im Heft).
@@ -90,6 +94,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
+  flow.start();
 }
 
 function showHelp() {
@@ -113,15 +118,24 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
-    Fun.right();
+    flow.solve();
     taskText.textContent = `${a} · ${b} = ${a * b}`;
     drawDots(true);
     sumLine.textContent = additionLine();
   } else {
     const tip = answer < a * b ? "Es ist mehr." : "Es ist weniger.";
-    quizMessage.textContent = "Nicht ganz. " + tip + " Tipp auf 💡 für Hilfe.";
+    quizMessage.textContent = "Nicht ganz. " + tip;
     quizMessage.className = "message wrong";
-    Fun.wrong();
+    const misses = flow.miss();
+    if (misses >= 2) {
+      // Punkte zeigen und in Schritten mitzählen: "4, 8, ..."
+      showHelp();
+      const steps = [];
+      for (let i = 1; i < a; i++) steps.push(i * b);
+      Fun.hint(quizMessage, a === 1
+        ? `1 · ${b} ist einfach die ${b}.`
+        : `Zähl immer ${b} dazu: ${steps.join(", ")}, … wie geht es weiter?`);
+    }
   }
 
   document.getElementById("right").textContent = right;

@@ -1355,3 +1355,20 @@ body.can-speak .say-row:has(> :empty) .say-btn {
   color: #8d6e00;
   margin: 0;
 }
+
+/* Tipp nach dem 2. Fehler */
+.message .tip {
+  display: block;
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  max-width: 460px;
+  background: #fff8e1;
+  border: 2px solid #ffd54f;
+  border-radius: 12px;
+  color: #5d4037;
+  font-size: 1.05rem;
+  font-weight: normal;
+}
+
+/* Falsche Antwort, die schon probiert wurde */
+.choice:disabled { opacity: 0.55; cursor: default; }

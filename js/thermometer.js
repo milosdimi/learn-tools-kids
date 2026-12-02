@@ -144,6 +144,34 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
+  quizFlow.start();
+}
+
+const quizFlow = Fun.task({
+  check: document.getElementById("checkBtn"),
+  next: document.getElementById("nextBtn")
+});
+
+function tempLabel(t) {
+  return t === 0 ? "0" : withSign(t);
+}
+
+// Ablesen-Tipp: zwischen welchen großen Zahlen? (verrät die Lösung nicht)
+function betweenTip(t) {
+  if (t % 10 === 0) return "Die Flüssigkeit endet genau bei einer großen Zahl. Lies sie ab!";
+  const base = t > 0 ? Math.floor(t / 10) * 10 : Math.ceil(t / 10) * 10;   // Richtung 0
+  const other = t > 0 ? base + 10 : base - 10;
+  const dir = t > 0 ? "nach oben" : "nach unten";
+  return `Die Flüssigkeit endet zwischen ${tempLabel(base)} und ${tempLabel(other)}. Zähl die Striche ab ${tempLabel(base)} ${dir}!`;
+}
+
+// Anmalen-Tipp: wo man anfängt und wie weit man zählt
+function paintTip(t) {
+  if (t % 10 === 0) return `Such die ${tempLabel(t)} an der Skala und mal genau bis dorthin.`;
+  const base = t > 0 ? Math.floor(t / 10) * 10 : Math.ceil(t / 10) * 10;
+  const steps = Math.abs(t - base);
+  const dir = t > 0 ? "nach oben" : "nach unten";
+  return `Such zuerst die ${tempLabel(base)} an der Skala. Dann zähl ${steps} ${steps === 1 ? "Strich" : "Striche"} ${dir}.`;
 }
 
 function checkAnswer() {
@@ -162,14 +190,16 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
-    Fun.right();
+    quizFlow.solve();
     setThermometer(quizTemp, true);
   } else {
     let tip = answer < quizTemp ? "Es ist wärmer ⬆️" : "Es ist kälter ⬇️";
     if (quizTemp < 0 && answer > 0) tip = "Es ist unter 0! Drück ± für das Minus.";
     quizMessage.textContent = "Nicht ganz. " + tip;
     quizMessage.className = "message wrong";
-    Fun.wrong();
+    if (quizFlow.miss() >= 2) {
+      Fun.hint(quizMessage, betweenTip(quizTemp));
+    }
   }
 
   document.getElementById("right").textContent = right;
@@ -285,10 +315,11 @@ function newPaintTask() {
   paintTask.innerHTML = `Mal an: <b>${withSign(temp)} °C</b>`;
   paintMessage.textContent = "";
   paintMessage.className = "message";
-  paintNext.classList.add("hidden");
-  paintCheck.classList.remove("hidden");
+  paintFlow.start();
   updateProgress();
 }
+
+const paintFlow = Fun.task({ check: paintCheck, next: paintNext });
 
 function startRound() {
   paintIndex = 0;
@@ -311,13 +342,11 @@ function checkPaint() {
     if (firstTry) paintStars++;
     paintMessage.textContent = "🎉 Super! Genau richtig!";
     paintMessage.className = "message right";
-    Fun.right();
+    paintFlow.solve();
     setThermometer(painted, true);           // jetzt die Zahl zeigen
-    paintCheck.classList.add("hidden");
-    paintNext.classList.remove("hidden");
     paintNext.textContent = paintIndex === TASKS_PER_ROUND - 1
       ? "Ergebnis ansehen 🏆"
-      : "Nächste Aufgabe ➜";
+      : "Weiter ➜";
     updateProgress();
     return;
   }
@@ -328,7 +357,7 @@ function checkPaint() {
   if (paintTarget > 0 && painted < 0) tip = "Es ist über 0 – es muss auch Rot dabei sein! ⬆️";
   paintMessage.textContent = `Du hast bis ${withSign(painted)} gemalt. ${tip}`;
   paintMessage.className = "message wrong";
-  Fun.wrong();
+  if (paintFlow.miss() >= 2) Fun.hint(paintMessage, paintTip(paintTarget));
 }
 
 paintNext.addEventListener("click", () => {
@@ -447,7 +476,7 @@ window.addEventListener("resize", () => {
 const partsGame = createWordGame(document.getElementById("partsList"), document.getElementById("partsBank"));
 const partsMessage = document.getElementById("partsMessage");
 document.getElementById("partsCheck").addEventListener("click", () => {
-  wordGameMessage(partsGame.check(), partsMessage);
+  wordGameMessage(partsGame.check(), partsMessage, partsGame);
 });
 document.getElementById("partsReset").addEventListener("click", () => {
   partsGame.reset();
@@ -459,7 +488,7 @@ document.getElementById("partsReset").addEventListener("click", () => {
 const theoryGame = createWordGame(document.getElementById("theoryText"), document.getElementById("theoryBank"));
 const theoryMessage = document.getElementById("theoryMessage");
 document.getElementById("theoryCheck").addEventListener("click", () => {
-  wordGameMessage(theoryGame.check(), theoryMessage);
+  wordGameMessage(theoryGame.check(), theoryMessage, theoryGame);
 });
 document.getElementById("theoryReset").addEventListener("click", () => {
   theoryGame.reset();

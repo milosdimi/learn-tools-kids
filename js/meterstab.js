@@ -21,6 +21,10 @@ let quizLen = 0;
 let right = 0;
 let total = 0;
 let solved = false;
+const flow = Fun.task({
+  check: document.getElementById("checkBtn"),
+  next: document.getElementById("nextBtn")
+});
 
 // Hilfsfunktion: SVG-Element bauen
 function svg(name, attrs) {
@@ -185,6 +189,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
+  flow.start();
 }
 
 function checkAnswer() {
@@ -203,13 +208,18 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
-    Fun.right();
+    flow.solve();
     showValue(quizLen, true);
   } else {
     const tip = answer < quizLen ? "Der Stift ist länger ➡️" : "Der Stift ist kürzer ⬅️";
     quizMessage.textContent = "Nicht ganz. " + tip;
     quizMessage.className = "message wrong";
-    Fun.wrong();
+    if (flow.miss() >= 2) {
+      const ten = Math.floor(quizLen / 10) * 10;
+      Fun.hint(quizMessage, quizLen % 10 === 0
+        ? "Die Spitze zeigt genau auf eine große Zahl (10, 20, 30 …)."
+        : `Die Spitze ist zwischen ${ten} und ${ten + 10} cm. Zähl die kleinen Striche ab ${ten}!`);
+    }
   }
 
   document.getElementById("right").textContent = right;

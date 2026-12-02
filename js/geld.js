@@ -38,6 +38,10 @@ let quizSum = 0;
 let right = 0;
 let total = 0;
 let solved = false;
+const flow = Fun.task({
+  check: document.getElementById("checkBtn"),
+  next: document.getElementById("nextBtn")
+});
 
 // ---------- Hilfsfunktionen ----------
 function findMoney(v) {
@@ -133,6 +137,7 @@ function newQuestion() {
   answerInput.value = "";
   quizMessage.textContent = "";
   quizMessage.className = "message";
+  flow.start();
 }
 
 function checkAnswer() {
@@ -154,13 +159,23 @@ function checkAnswer() {
     solved = true;
     quizMessage.textContent = "🎉 Super! Richtig!";
     quizMessage.className = "message right";
-    Fun.right();
+    flow.solve();
     drawTray(true);
   } else {
     const tip = answerCents < quizSum ? "Es ist mehr." : "Es ist weniger.";
     quizMessage.textContent = "Nicht ganz. " + tip + " Fang mit dem großen Geld an!";
     quizMessage.className = "message wrong";
-    Fun.wrong();
+    const misses = flow.miss();
+    if (misses >= 2) {
+      // Einen Teil schon zusammenzählen (großes Geld zuerst)
+      const sorted = [...items].sort((x, y) => y - x);
+      const count = misses === 2 ? Math.ceil(sorted.length / 2) : sorted.length - 1;
+      const part = sorted.slice(0, count).reduce((x, y) => x + y, 0);
+      const rest = sorted.length - count;
+      Fun.hint(quizMessage, count === 1
+        ? `Das größte Geld ist ${formatMoney(part)}. Zähl den Rest dazu!`
+        : `Die ${count} größten zusammen sind ${formatMoney(part)}. Zähl ${rest === 1 ? "das letzte" : `die anderen ${rest}`} dazu!`);
+    }
   }
 
   document.getElementById("right").textContent = right;

@@ -91,6 +91,42 @@ const Fun = (() => {
     confetti(80);
   }
 
+  // ---------- Gleicher Ablauf in allen Spielen ----------
+  // Aufgabe → Antwort → Prüfen → (richtig) → Weiter
+  //   const t = Fun.task({ check: prüfenKnopf, next: weiterKnopf });
+  //   t.start()  bei jeder neuen Aufgabe
+  //   t.miss()   bei falscher Antwort – gibt zurück, der wievielte Fehler es war
+  //   t.solve()  bei richtiger Antwort
+  function task({ check = null, next }) {
+    let misses = 0;
+    return {
+      start() {
+        misses = 0;
+        if (check) check.classList.remove("hidden");
+        next.classList.add("hidden");
+      },
+      miss() {
+        misses++;
+        wrong();
+        return misses;
+      },
+      solve() {
+        right();
+        if (check) check.classList.add("hidden");
+        next.classList.remove("hidden");
+        next.focus({ preventScroll: true });
+      }
+    };
+  }
+
+  // Tipp unter die Meldung hängen (nach dem 2. Fehler)
+  function hint(messageEl, text) {
+    const tip = document.createElement("span");
+    tip.className = "tip";
+    tip.textContent = "💡 Tipp: " + text;
+    messageEl.appendChild(tip);
+  }
+
   // ---------- Vorlesen ----------
   // Nur Stimmen, die IM GERÄT eingebaut sind (localService) – damit kein Text
   // an einen Online-Dienst geht. Ohne passende Stimme gibt es keinen Lautsprecher-Knopf.
@@ -180,5 +216,5 @@ const Fun = (() => {
     }
   });
 
-  return { right, wrong, party, speak, stars: allStars };
+  return { right, wrong, party, task, hint, speak, stars: allStars };
 })();

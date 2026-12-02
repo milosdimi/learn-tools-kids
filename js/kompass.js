@@ -28,6 +28,7 @@ let quizDir = null;
 let solved = false;
 let right = 0;
 let total = 0;
+const flow = Fun.task({ next: document.getElementById("nextBtn") });
 
 function svg(name, attrs) {
   const el = document.createElementNS(SVG_NS, name);
@@ -139,6 +140,7 @@ function newQuestion() {
   rotateTo(d.deg, true);
   message.textContent = "Wohin zeigt der rote Pfeil?";
   message.className = "message";
+  flow.start();
 }
 
 function checkAnswer(key, btn) {
@@ -151,12 +153,16 @@ function checkAnswer(key, btn) {
     btn.classList.add("correct");
     message.innerHTML = `🎉 Richtig! Das ist <b>${quizDir.name}</b>.`;
     message.className = "message right";
-    Fun.right();
+    flow.solve();
   } else {
     btn.classList.add("wrong");
     message.innerHTML = `Nicht ganz – ${key} ist ${findDir(key).name}. Versuch es nochmal!`;
     message.className = "message wrong";
-    Fun.wrong();
+    if (flow.miss() >= 2) {
+      Fun.hint(message, quizDir.key.length === 2
+        ? `Schräge Richtungen haben 2 Buchstaben. Der Pfeil zeigt zwischen ${findDir(quizDir.key[0]).name} und ${findDir(quizDir.key[1]).name}.`
+        : "Merkspruch im Uhrzeigersinn: Nie Ohne Seife Waschen – N, O, S, W. Norden ist immer oben.");
+    }
   }
 
   document.getElementById("right").textContent = right;
