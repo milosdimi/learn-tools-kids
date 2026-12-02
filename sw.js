@@ -7,7 +7,7 @@
 //     Dann holen sich alle Geräte die neuen Dateien.
 // =========================================================
 
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = "lernspiele-" + VERSION;
 
 const FILES = [
@@ -23,11 +23,13 @@ const FILES = [
   "kompass.html",
   "impressum.html",
   "datenschutz.html",
+  "eltern.html",
   "css/style.css",
   "js/shared/numpad.js",
   "js/shared/wordgame.js",
   "js/shared/pwa.js",
   "js/shared/fun.js",
+  "js/eltern.js",
   "js/uhr.js",
   "js/einmaleins.js",
   "js/geld.js",

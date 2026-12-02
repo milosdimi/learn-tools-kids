@@ -25,6 +25,24 @@ const Fun = (() => {
     try { localStorage.setItem(STAR_KEY, JSON.stringify(s)); } catch { /* privat-Modus */ }
   }
 
+  function resetStars() {
+    try { localStorage.removeItem(STAR_KEY); } catch { /* egal */ }
+  }
+
+  // ---------- Einstellungen (Elternbereich) ----------
+  const SETTINGS_KEY = "einstellungen";
+  const DEFAULTS = { ton: true, konfetti: true, vorlesen: true };
+
+  function settings() {
+    try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; }
+    catch { return { ...DEFAULTS }; }
+  }
+
+  function saveSettings(values) {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...settings(), ...values })); }
+    catch { /* privat-Modus */ }
+  }
+
   // ---------- Töne (werden im Browser erzeugt, keine Dateien) ----------
   let audio = null;
 
@@ -37,6 +55,7 @@ const Fun = (() => {
   }
 
   function tone(freq, start, dur, type = "sine", vol = 0.18) {
+    if (!settings().ton) return;
     const a = ctx();
     if (!a) return;
     const o = a.createOscillator();
@@ -56,7 +75,7 @@ const Fun = (() => {
   const COLORS = ["#e53935", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#fb8c00"];
 
   function confetti(count) {
-    if (reduceMotion) return;
+    if (reduceMotion || !settings().konfetti) return;
     const box = document.createElement("div");
     box.className = "confetti";
     for (let i = 0; i < count; i++) {
@@ -136,7 +155,7 @@ const Fun = (() => {
     if (!("speechSynthesis" in window)) return;
     const de = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de") && v.localService);
     voice = de.find((v) => v.lang === "de-AT") || de.find((v) => v.lang === "de-DE") || de[0] || null;
-    document.body.classList.toggle("can-speak", !!voice);
+    document.body.classList.toggle("can-speak", !!voice && settings().vorlesen);
   }
 
   // Text so umbauen, dass er gut klingt
@@ -169,6 +188,7 @@ const Fun = (() => {
 
   // Vor jede Aufgabe / jeden Hinweis kommt ein 🔊-Knopf
   function addSpeakers() {
+    if (document.body.classList.contains("no-speakers")) return;
     document.querySelectorAll(".hint, .task, .message, [data-say]").forEach((el) => {
       if (el.closest(".say-row")) return;
       const row = document.createElement("div");
@@ -216,5 +236,9 @@ const Fun = (() => {
     }
   });
 
-  return { right, wrong, party, task, hint, speak, stars: allStars };
+  return {
+    right, wrong, party, task, hint, speak,
+    stars: allStars, resetStars, settings, saveSettings,
+    hasVoice: () => !!voice
+  };
 })();

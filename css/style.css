@@ -55,7 +55,7 @@ body > .back {
 }
 
 /* Blöcke mit "margin: auto" sollen trotzdem die volle Breite nutzen */
-body > .menu,
+body > .subjects,
 body > .legal {
   width: 100%;
 }
@@ -219,6 +219,28 @@ h1 {
 .card-icon  { font-size: 4.5rem; }
 .card-title { font-size: 1.6rem; font-weight: bold; }
 .card-text  { font-size: 1rem; color: #666; }
+
+/* Fächer auf der Startseite */
+.subjects {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.subject { margin-top: 28px; }
+
+.subject-title {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  color: white;
+}
+
+.subject.math  .subject-title { background: #5c6bc0; }
+.subject.world .subject-title { background: #43a047; }
+
+.subject .menu { margin-top: 12px; }
 
 /* ---------- Grundlayout: Bild + Bedienung ---------- */
 
@@ -1170,6 +1192,9 @@ body.theory-mode .cloze { font-size: 1.25rem; }
     margin-top: 12px;
   }
 
+  .subject { margin-top: 18px; }
+  .subject-title { font-size: 1.15rem; padding: 5px 14px; }
+
   .card        { padding: 14px 8px; border-radius: 18px; }
   .card-icon   { font-size: 3rem; }
   .card-title  { font-size: 1.2rem; }
@@ -1372,3 +1397,97 @@ body.can-speak .say-row:has(> :empty) .say-btn {
 
 /* Falsche Antwort, die schon probiert wurde */
 .choice:disabled { opacity: 0.55; cursor: default; }
+
+/* ---------- Elternbereich ---------- */
+
+.gate-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.gate-row input {
+  width: 110px;
+  font-size: 1.4rem;
+}
+
+.gate-row .go {
+  width: auto;
+  margin: 0;
+  padding: 10px 24px;
+}
+
+.hint-small {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.switch-row small { color: #666; }
+
+/* Schalter (aus einer normalen Checkbox) */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  background: #ccc;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.switch:checked { background: #43a047; }
+.switch:checked::after { transform: translateX(24px); }
+
+.voice-row { margin: 12px 0 8px; }
+.voice-row .next { width: auto; padding: 8px 18px; }
+
+.star-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.1rem;
+}
+
+.star-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.star-table td:last-child { text-align: right; font-weight: bold; }
+.star-table .sum td { border-bottom: none; font-weight: bold; }
+
+.next.danger {
+  width: auto;
+  margin-top: 14px;
+  padding: 8px 18px;
+  background: #ffebee;
+  color: #c62828;
+}

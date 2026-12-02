@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Für Eltern</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e88e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernspiele">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="no-speakers">
+  <a class="back" href="index.html">← Zurück</a>
+  <h1>👪 Für Eltern</h1>
+
+  <main class="legal parents">
+    <!-- Sperre: eine Rechnung, die Kinder der 2. Klasse noch nicht können -->
+    <section id="gate">
+      <h2>Dieser Bereich ist für Erwachsene</h2>
+      <p>Bitte lösen Sie die Rechnung, um die Einstellungen zu öffnen:</p>
+      <form class="gate-row" id="gateForm">
+        <label for="gateInput" id="gateTask"></label>
+        <input type="text" inputmode="numeric" autocomplete="off" id="gateInput">
+        <button class="go" type="submit">Öffnen</button>
+      </form>
+      <p class="message" id="gateMessage"></p>
+    </section>
+
+    <!-- Einstellungen -->
+    <section class="hidden" id="settingsArea">
+      <h2>Einstellungen</h2>
+      <p class="hint-small">Die Einstellungen gelten nur auf diesem Gerät.</p>
+
+      <label class="switch-row">
+        <span><b>🔔 Töne</b><br><small>Pling bei richtigen, sanfter Ton bei falschen Antworten</small></span>
+        <input type="checkbox" class="switch" data-setting="ton">
+      </label>
+
+      <label class="switch-row">
+        <span><b>🎉 Konfetti</b><br><small>Kleine Feier bei richtigen Antworten</small></span>
+        <input type="checkbox" class="switch" data-setting="konfetti">
+      </label>
+
+      <label class="switch-row">
+        <span><b>🔊 Vorlesen</b><br><small>Lautsprecher-Knöpfe neben Aufgaben und Tipps</small></span>
+        <input type="checkbox" class="switch" data-setting="vorlesen">
+      </label>
+      <div class="voice-row">
+        <button class="next" type="button" id="voiceTest">🔊 Stimme testen</button>
+        <p class="hint-small hidden" id="noVoice">
+          Auf diesem Gerät gibt es keine eingebaute deutsche Stimme. Die Lautsprecher-Knöpfe
+          erscheinen deshalb nicht. (Am iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.)
+        </p>
+      </div>
+
+      <h2>Gesammelte Sterne</h2>
+      <table class="star-table">
+        <tbody id="starTable"></tbody>
+      </table>
+      <button class="next danger" type="button" id="resetStars">Alle Sterne löschen</button>
+      <p class="message" id="resetMessage"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span><b>Lernspiele</b> für die 2. Klasse</span>
+    </div>
+    <p class="footer-note">Kostenlos · ohne Werbung · ohne Cookies</p>
+    <nav class="footer-links">
+      <a href="eltern.html">👪 Für Eltern</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/shared/fun.js"></script>
+  <script src="js/eltern.js"></script>
+  <script src="js/shared/pwa.js"></script>
+</body>
+</html>
